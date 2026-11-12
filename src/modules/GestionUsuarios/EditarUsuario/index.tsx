@@ -441,7 +441,7 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
 
           <div className={styles.inputWrapper}>
             <label htmlFor="rol">
-              Rol <span className={styles.requireSymbol}>*</span>
+              Cargo <span className={styles.requireSymbol}>*</span>
             </label>
             <select
               id="rol"

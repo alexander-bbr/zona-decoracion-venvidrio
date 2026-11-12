@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 19-10-2026 a las 03:09:37
+-- Tiempo de generación: 12-11-2026 a las 01:04:55
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.0.30
 
@@ -79,7 +79,9 @@ INSERT INTO `gestion_productiva_cabecera` (`id_cabecera`, `fecha`, `turno`, `tec
 (28, '2026-09-28', 2, 'JOSE FARIA', 98000, 0, 0, 0, 98000, 680.56, 'A', '2 Turnos'),
 (29, '2026-09-29', 2, 'MIGUEL BETHANCOURT', 225000, 0, 0, 0, 225000, 1562.50, 'B', '3 Turnos'),
 (30, '2026-09-30', 1, 'DANIEL PÉREZ', 100000, 0, 0, 0, 100000, 694.44, 'A', '2 Turnos'),
-(31, '2026-10-13', 1, 'DANIEL PÉREZ', 10000, 0, 0, 0, 10000, 69.44, 'A', '2 Turnos');
+(31, '2026-10-13', 1, 'DANIEL PÉREZ', 10000, 0, 0, 0, 10000, 69.44, 'A', '2 Turnos'),
+(32, '2026-10-19', 3, 'MIGUEL ALEXANDER', 200000, 0, 0, 0, 200000, 1388.89, 'D', '3 Turnos'),
+(33, '2026-11-04', 1, 'OSWALD', 0, 0, 25000, 23000, 48000, 333.33, 'A', '2 Turnos');
 
 -- --------------------------------------------------------
 
@@ -150,7 +152,10 @@ INSERT INTO `gestion_productiva_entrada` (`id_entrada`, `id_cabecera`, `maquina`
 (411, 29, 1, 75000, '10:57', 'V-0003829'),
 (412, 29, 1, 150000, '22:57', 'V-0004514'),
 (419, 30, 1, 100000, '22:59', 'V-0003575'),
-(425, 31, 1, 10000, '00:00', 'V-0003575');
+(429, 31, 1, 10000, '00:00', 'V-0003575'),
+(430, 32, 1, 200000, '09:49', 'V-0003575'),
+(433, 33, 3, 25000, '06:00', 'V-0004051'),
+(434, 33, 4, 23000, '06:00', 'V-0004051');
 
 -- --------------------------------------------------------
 
@@ -207,7 +212,9 @@ INSERT INTO `gestion_productiva_resultado` (`id_resultado`, `id_cabecera`, `tota
 (316, 28, 367.89, 52976, 656.94, 94600, 3400, 23.61, 96.53, 3.47, ''),
 (317, 29, 394.17, 56760, 1445.28, 208120, 16880, 117.22, 92.50, 7.50, ''),
 (318, 30, 122.22, 17600, 48.89, 7040, 92960, 645.56, 7.04, 92.96, ''),
-(319, 31, 146.67, 21120, 48.89, 7040, 2960, 20.56, 70.40, 29.60, '\n\n\n');
+(319, 31, 146.67, 21120, 48.89, 7040, 2960, 20.56, 70.40, 29.60, 'jiji'),
+(320, 32, 244.44, 35200, 1222.22, 176000, 24000, 166.67, 88.00, 12.00, 'Probandoooo uy'),
+(321, 33, 39.93, 5750, 0.00, 0, 48000, 333.33, 0.00, 100.00, '');
 
 -- --------------------------------------------------------
 
@@ -272,7 +279,9 @@ INSERT INTO `gestion_productiva_salida` (`id_eficiencia`, `id_cabecera`, `total_
 (753, 29, 20, 2, 16, 7568, 52.56, 18, 144, 68112, 473.00, 'V-0003829'),
 (754, 29, 50, 13, 104, 49192, 341.61, 37, 296, 140008, 972.28, 'V-0004514'),
 (761, 30, 7, 5, 40, 17600, 122.22, 2, 16, 7040, 48.89, 'V-0003575'),
-(766, 31, 8, 6, 48, 21120, 146.67, 2, 16, 7040, 48.89, 'V-0003575');
+(770, 31, 8, 6, 53328, 21120, 146.67, 2, 17776, 7040, 48.89, 'V-0003575'),
+(771, 32, 60, 10, 88880, 35200, 244.44, 50, 444400, 176000, 1222.22, 'V-0003575'),
+(773, 33, 1, 1, 10, 5750, 39.93, 0, 0, 0, 0.00, 'V-0004051');
 
 -- --------------------------------------------------------
 
@@ -316,10 +325,11 @@ INSERT INTO `inventario_insumos` (`id_insumo`, `tipo`, `articulo`, `unidad`, `ca
 (19, 'Dicromato', 'Dicromato de Potacio', 'N/A', 100.00, 50.00, 1),
 (20, 'Fleje', 'Fleje 1718', 'Rollo', 100.00, 50.00, 1),
 (21, 'Stretch', 'Stretch-23-micras', 'Kilogramo', 100.00, 50.00, 1),
-(22, 'Cap-Sheet', 'Cap-Sheet', 'Kilogramo', 100.00, 50.00, 1),
+(22, 'Cap-Sheet', 'Cap-Sheet', 'Kilogramo', 5.00, 50.00, 1),
 (23, 'Plástico Termo', 'TERMOENCOGIBLE DE 24\"', 'Kilogramo', 100.00, 50.00, 1),
 (24, 'Plástico Termo', 'TERMOENCOGIBLE DE 28\"', 'Kilogramo', 100.00, 50.00, 1),
-(25, 'prueba', 'ggg', 'string', 100.00, 50.00, 0);
+(25, 'prueba', 'ggg', 'string', 100.00, 50.00, 0),
+(26, 'emulsion', 'emulsion saati', 'galon', 8.00, 3.00, 1);
 
 -- --------------------------------------------------------
 
@@ -347,7 +357,9 @@ INSERT INTO `inventario_insumos_entrada` (`id_inventario_entrada`, `id_insumo`, 
 (3, 1, '2026-09-14 15:22:31', '222', 'Turno 1', 'Grupo A', 150.55),
 (4, 22, '2026-09-25 18:30:30', '222', 'Turno 1', 'Grupo A', 1.00),
 (5, 22, '2026-09-25 18:31:44', '222', 'Turno 1', 'Grupo A', 50.00),
-(6, 22, '2026-10-18 14:33:26', '222', 'Turno 1', 'Grupo A', 60.00);
+(6, 22, '2026-10-18 14:33:26', '222', 'Turno 1', 'Grupo A', 60.00),
+(7, 22, '2026-10-25 13:41:22', 'Javier', 'Turno 1', 'Grupo A', 105.00),
+(8, 26, '2026-11-04 14:36:37', 'olwald', 'Turno 1', 'Grupo A', 8.00);
 
 -- --------------------------------------------------------
 
@@ -374,7 +386,8 @@ INSERT INTO `inventario_insumos_salida` (`id_inventario_salida`, `id_insumo`, `f
 (2, 2, '2026-09-13 14:16:20', 'string', 'string', 'string', 10.86),
 (3, 1, '2026-09-14 15:24:57', '222', 'Turno 2', 'Grupo A', 34.00),
 (4, 22, '2026-09-25 18:32:16', '222', 'Turno 1', 'Grupo A', 2.00),
-(5, 22, '2026-10-18 14:32:08', '222', 'Turno 1', 'Grupo A', 60.00);
+(5, 22, '2026-10-18 14:32:08', '222', 'Turno 1', 'Grupo A', 60.00),
+(6, 22, '2026-10-25 13:48:05', 'Miguel', 'Turno 1', 'Grupo A', 200.00);
 
 -- --------------------------------------------------------
 
@@ -396,8 +409,8 @@ CREATE TABLE `inventario_pantallas` (
 --
 
 INSERT INTO `inventario_pantallas` (`id_pantalla`, `nombre`, `descripcion`, `tipo`, `cantidad_actual`, `estado`) VALUES
-(6, 'Pantalla Polar Light', 'Diseño para decoración de botella Polar Light', 'Malla 120T', 0, 1),
-(7, 'Pantalla Polarcita 222 ML', 'Diseño para decoración de botella Polarcita 222 ML', 'Malla 120T', 0, 1),
+(6, 'Pantalla Polar Light', 'Diseño para decoración de botella Polar Light', 'cuerpo blanco', 14, 1),
+(7, 'Pantalla Polarcita 222 ML', 'Diseño para decoración de botella Polarcita 222 ML', 'Malla 120T', 10, 1),
 (8, 'Pantalla Golden 350 ML', 'Diseño para decoración de botella Golden 350 ML', 'Malla 150T', 0, 1),
 (9, 'Pantalla Pepsi 350 ML', 'Diseño para decoración de botella Pepsi 350 ML', 'Malla 150T', 0, 1),
 (10, 'Pantalla Cerveza 330 RET', 'Diseño para decoración de botella Cerveza 330 RET', 'Malla 90T', 0, 1);
@@ -426,7 +439,10 @@ INSERT INTO `inventario_pantallas_entrada` (`id_inventario_entrada`, `id_pantall
 (1, 6, '2026-10-09 21:42:57', 'string', 'string', 'string', 50),
 (2, 7, '2026-10-09 21:43:09', 'string', 'string', 'string', 50),
 (3, 6, '2026-10-12 19:16:37', '222', 'Turno 1', 'Grupo A', 50),
-(4, 8, '2026-10-12 19:16:58', '222', 'Turno 2', 'Grupo C', 50);
+(4, 8, '2026-10-12 19:16:58', '222', 'Turno 2', 'Grupo C', 50),
+(5, 6, '2026-10-25 15:43:06', 'Miguel Bethancourt', 'Turno 1', 'Grupo A', 9),
+(6, 6, '2026-11-04 14:59:30', 'oswald', 'Turno 1', 'Grupo A', 5),
+(7, 7, '2026-11-04 15:03:38', 'g', 'Turno 2', 'Grupo B', 10);
 
 -- --------------------------------------------------------
 
@@ -496,7 +512,7 @@ CREATE TABLE `metas_rendimiento` (
 --
 
 INSERT INTO `metas_rendimiento` (`id_meta`, `anio`, `mes`, `deficiencia`, `estado`) VALUES
-(1, 2025, 'enero', 85.00, 0),
+(1, 2026, 'enero', 85.00, 0),
 (2, 2026, 'febrero', 92.00, 0),
 (3, 2026, 'marzo', 93.00, 0),
 (4, 2026, 'abril', 87.00, 0),
@@ -504,8 +520,8 @@ INSERT INTO `metas_rendimiento` (`id_meta`, `anio`, `mes`, `deficiencia`, `estad
 (6, 2026, 'junio', 85.00, 0),
 (7, 2026, 'julio', 89.00, 0),
 (8, 2026, 'agosto', 93.00, 0),
-(9, 2026, 'diciembre', 91.00, 1),
-(10, 2026, 'octubre', 5.00, 0);
+(9, 2026, 'diciembre', 67.00, 0),
+(10, 2026, 'octubre', 5.00, 1);
 
 -- --------------------------------------------------------
 
@@ -528,8 +544,9 @@ CREATE TABLE `moldes` (
 --
 
 INSERT INTO `moldes` (`item`, `nombre`, `descripcion`, `numero_camadas`, `numero_envases`, `numero_gruesas`, `estado`) VALUES
+('nose', 'nose', 'noseee', 20, 20, 0.14, 1),
 ('V-0003567', 'GX01067', 'Molde de Prueba', 7, 1024, 7.11, 1),
-('V-0003575', 'GX01335', 'CERVEZA 330,0 RET.', 8888, 3520, 24.44, 1),
+('V-0003575', 'GX01335', 'CERVEZA 330,0 RET.', 8888, 3520, 24.44, 0),
 ('V-0003805', 'GX01944', 'POLAR LIGHT', 10, 5750, 39.93, 1),
 ('V-0003829', 'GV02156', 'GOLDEN 350 ML', 8, 3784, 26.28, 1),
 ('V-0004051', 'GX01944', 'POLARCITA 222 ML', 10, 5750, 39.93, 1),
@@ -588,24 +605,6 @@ CREATE TABLE `permisos_usuarios` (
 --
 
 INSERT INTO `permisos_usuarios` (`id_permisou`, `id_usuario`, `id_permisom`) VALUES
-(582, 13, 1),
-(583, 13, 2),
-(584, 13, 3),
-(585, 13, 4),
-(586, 13, 5),
-(587, 13, 6),
-(588, 13, 7),
-(589, 13, 8),
-(590, 13, 9),
-(591, 13, 10),
-(592, 13, 11),
-(593, 13, 12),
-(594, 13, 13),
-(595, 13, 14),
-(596, 13, 15),
-(597, 13, 16),
-(598, 13, 17),
-(599, 13, 18),
 (600, 14, 2),
 (601, 14, 1),
 (602, 14, 3),
@@ -624,24 +623,6 @@ INSERT INTO `permisos_usuarios` (`id_permisou`, `id_usuario`, `id_permisom`) VAL
 (615, 14, 16),
 (616, 14, 15),
 (617, 14, 14),
-(618, 15, 1),
-(619, 15, 2),
-(620, 15, 3),
-(621, 15, 7),
-(622, 15, 13),
-(623, 15, 4),
-(624, 15, 5),
-(625, 15, 6),
-(626, 15, 8),
-(627, 15, 9),
-(628, 15, 10),
-(629, 15, 11),
-(630, 15, 12),
-(631, 15, 18),
-(632, 15, 17),
-(633, 15, 16),
-(634, 15, 15),
-(635, 15, 14),
 (636, 16, 1),
 (637, 16, 2),
 (638, 16, 3),
@@ -659,7 +640,79 @@ INSERT INTO `permisos_usuarios` (`id_permisou`, `id_usuario`, `id_permisom`) VAL
 (650, 16, 17),
 (651, 16, 16),
 (652, 16, 15),
-(653, 16, 14);
+(653, 16, 14),
+(672, 15, 2),
+(673, 15, 1),
+(674, 15, 3),
+(675, 15, 7),
+(676, 15, 13),
+(677, 15, 4),
+(678, 15, 5),
+(679, 15, 6),
+(680, 15, 8),
+(681, 15, 9),
+(682, 15, 10),
+(683, 15, 11),
+(684, 15, 12),
+(685, 15, 18),
+(686, 15, 17),
+(687, 15, 15),
+(688, 15, 16),
+(689, 15, 14),
+(708, 13, 1),
+(709, 13, 2),
+(710, 13, 3),
+(711, 13, 4),
+(712, 13, 5),
+(713, 13, 6),
+(714, 13, 7),
+(715, 13, 8),
+(716, 13, 9),
+(717, 13, 10),
+(718, 13, 11),
+(719, 13, 12),
+(720, 13, 13),
+(721, 13, 14),
+(722, 13, 15),
+(723, 13, 16),
+(724, 13, 17),
+(725, 13, 18),
+(744, 18, 1),
+(745, 18, 2),
+(746, 18, 7),
+(747, 18, 3),
+(748, 18, 13),
+(749, 18, 4),
+(750, 18, 5),
+(751, 18, 6),
+(752, 18, 14),
+(753, 18, 15),
+(754, 18, 16),
+(755, 18, 17),
+(756, 18, 18),
+(757, 18, 8),
+(758, 18, 9),
+(759, 18, 10),
+(760, 18, 11),
+(761, 18, 12),
+(762, 17, 1),
+(763, 17, 2),
+(764, 17, 3),
+(765, 17, 13),
+(766, 17, 7),
+(767, 17, 4),
+(768, 17, 6),
+(769, 17, 5),
+(770, 17, 8),
+(771, 17, 9),
+(772, 17, 10),
+(773, 17, 11),
+(774, 17, 12),
+(775, 17, 18),
+(776, 17, 17),
+(777, 17, 16),
+(778, 17, 15),
+(779, 17, 14);
 
 -- --------------------------------------------------------
 
@@ -696,7 +749,10 @@ INSERT INTO `produccion_justificantes` (`id_cabecera`, `id_justificante`, `model
 (23, 4, 'V-0003575'),
 (25, 5, 'V-0003575'),
 (27, 1, 'V-0003805'),
-(30, 3, 'V-0003575');
+(30, 3, 'V-0003575'),
+(32, 3, 'V-0003575'),
+(32, 5, 'V-0003575'),
+(33, 1, 'V-0004051');
 
 -- --------------------------------------------------------
 
@@ -725,8 +781,10 @@ CREATE TABLE `usuarios` (
 INSERT INTO `usuarios` (`id_usuario`, `cedula`, `carnet_usuario`, `contrasena`, `nombres`, `apellidos`, `telefono`, `correo`, `rol`, `activo_usuario`, `creado_en`) VALUES
 (13, '30670857', '111', '$argon2id$v=19$m=65536,t=3,p=4$Q3u6fMBXG8gEHQIhfGUojg$Drm1LW+20g2J02h0dyKaQEoNoYJ8+oNb1zDS19NnQuI', 'Daniel', 'Perez', '04167383181', 'd30670857@gmail.com', 'administrador', 1, '2026-10-11 19:30:27'),
 (14, '30717851', '000', '$argon2id$v=19$m=65536,t=3,p=4$x/QQCA/JxHuixjEeobBEmQ$0CZI5aV04wf+KST8GKZ5wlQAzHuGFVHaceyRh8Wo7z0', 'Miguel Alexander', 'Bethancourt Briceño', '0412-1986816', 'mbethancourt2005@gmail.com', 'administrador', 1, '2026-10-19 01:02:21'),
-(15, '30670913', '222', '$argon2id$v=19$m=65536,t=3,p=4$odFWrH453viyz2xUl7c+kA$FPOawPEHR3xs8bNLaJaQDScZISzmDbLb6TGq71E76VM', 'Fabio David', 'Romero Vera', '0416-3660482', 'fabioromero7809@gmail.com', 'administrador', 1, '2026-10-19 01:04:28'),
-(16, '30535948', '333', '$argon2id$v=19$m=65536,t=3,p=4$m5xx0hIvYu5dueetuyocOg$7snVCHPBYCz4IzVrGEsKDS4OCPc3IL/NIZ9igWBZwYU', 'Jose Andrés', 'Faria Peñaloza', '412-8908379', 'josefaria1409@gmail.com', 'administrador', 1, '2026-10-19 01:06:31');
+(15, '30670913', '222', '$argon2id$v=19$m=65536,t=3,p=4$NeLkqwwBYzKncudy7Vju+Q$e+oWBNu1NtFuypnR+XT4/FFJ12GhhxDsfwlA0pBxykA', 'Fabio David', 'Romero Vera', '0416-3660482', 'fabioromero7809@gmail.com', 'administrador', 1, '2026-10-19 01:04:28'),
+(16, '30535948', '333', '$argon2id$v=19$m=65536,t=3,p=4$m5xx0hIvYu5dueetuyocOg$7snVCHPBYCz4IzVrGEsKDS4OCPc3IL/NIZ9igWBZwYU', 'Jose Andrés', 'Faria Peñaloza', '412-8908379', 'josefaria1409@gmail.com', 'administrador', 1, '2026-10-19 01:06:31'),
+(17, '25302951', '555', '$argon2id$v=19$m=65536,t=3,p=4$qS4pQOJcSQ5BlkAI+ZPsEQ$TWOC0mZbbNmKCKDEjWwGmWXLYPwWwFMyRvJPEeJ2s2g', 'Simón', 'Garzo', '0414-7543342', 'simon@gmail.com', 'administrador', 1, '2026-10-23 22:55:16'),
+(18, '14718921', '112464', '$argon2id$v=19$m=65536,t=3,p=4$ZZ9Rpr8kEsXBmzYRX0ubDQ$7eQnbMe6P43JU+wk7nyN9jUv9QJwIn0S9L0qylW8ORE', 'Oswald', 'Rodríguez', '04122465082', 'oswald.rodriguez@venvidrio.com.ve', 'administrador', 1, '2026-11-04 17:58:39');
 
 --
 -- Índices para tablas volcadas
@@ -863,43 +921,43 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `gestion_productiva_cabecera`
 --
 ALTER TABLE `gestion_productiva_cabecera`
-  MODIFY `id_cabecera` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
+  MODIFY `id_cabecera` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- AUTO_INCREMENT de la tabla `gestion_productiva_entrada`
 --
 ALTER TABLE `gestion_productiva_entrada`
-  MODIFY `id_entrada` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=426;
+  MODIFY `id_entrada` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=435;
 
 --
 -- AUTO_INCREMENT de la tabla `gestion_productiva_resultado`
 --
 ALTER TABLE `gestion_productiva_resultado`
-  MODIFY `id_resultado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=320;
+  MODIFY `id_resultado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=322;
 
 --
 -- AUTO_INCREMENT de la tabla `gestion_productiva_salida`
 --
 ALTER TABLE `gestion_productiva_salida`
-  MODIFY `id_eficiencia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=767;
+  MODIFY `id_eficiencia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=774;
 
 --
 -- AUTO_INCREMENT de la tabla `inventario_insumos`
 --
 ALTER TABLE `inventario_insumos`
-  MODIFY `id_insumo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id_insumo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT de la tabla `inventario_insumos_entrada`
 --
 ALTER TABLE `inventario_insumos_entrada`
-  MODIFY `id_inventario_entrada` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_inventario_entrada` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de la tabla `inventario_insumos_salida`
 --
 ALTER TABLE `inventario_insumos_salida`
-  MODIFY `id_inventario_salida` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_inventario_salida` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `inventario_pantallas`
@@ -911,7 +969,7 @@ ALTER TABLE `inventario_pantallas`
 -- AUTO_INCREMENT de la tabla `inventario_pantallas_entrada`
 --
 ALTER TABLE `inventario_pantallas_entrada`
-  MODIFY `id_inventario_entrada` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id_inventario_entrada` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de la tabla `inventario_pantallas_salida`
@@ -941,13 +999,13 @@ ALTER TABLE `permisos_modulos`
 -- AUTO_INCREMENT de la tabla `permisos_usuarios`
 --
 ALTER TABLE `permisos_usuarios`
-  MODIFY `id_permisou` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=654;
+  MODIFY `id_permisou` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=780;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- Restricciones para tablas volcadas

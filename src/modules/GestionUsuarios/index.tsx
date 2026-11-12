@@ -164,7 +164,7 @@ export const GestionUsuarios = () => {
                       <th>Apellidos</th>
                       <th>Teléfono</th>
                       <th>Correo</th>
-                      <th>Rol</th>
+                      <th>Cargo</th>
                       <th>Estado</th>
                     </tr>
                   </thead>

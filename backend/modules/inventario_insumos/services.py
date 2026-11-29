@@ -12,9 +12,31 @@ def registrar_entrada(db: Session, datos):
     if not insumo or not insumo.estado:
         return None
 
+    # El lote solo aplica a pinturas; en el resto de insumos queda en None
+    lote = None
+    if insumo.es_pintura:
+        lote = (datos.lote or "").strip()
+        if not lote:
+            raise ValueError("El lote es obligatorio para pintura.")
+
+        # El lote no puede repetirse dentro del mismo insumo
+        lote_repetido = db.query(InsumoEntrada).filter(
+            InsumoEntrada.id_insumo == datos.id_insumo,
+            InsumoEntrada.lote == lote
+        ).first()
+        if lote == insumo.lote or lote_repetido:
+            raise ValueError("Ese lote ya existe para este insumo.")
+
+        # Un lote nuevo solo entra cuando el inventario del insumo está en 0
+        if insumo.cantidad_actual > 0:
+            raise ValueError(
+                "No se puede registrar un lote nuevo mientras el lote actual tenga cantidad en inventario."
+            )
+
     # Registrar el movimiento de entrada
     nueva_entrada = InsumoEntrada(
         id_insumo = datos.id_insumo,
+        lote      = lote,
         fecha     = datetime.now(),
         encargado = datos.encargado,
         turno     = datos.turno,
@@ -22,6 +44,10 @@ def registrar_entrada(db: Session, datos):
         cantidad  = datos.cantidad
     )
     db.add(nueva_entrada)
+
+    # El último lote registrado pasa a ser el lote activo del insumo
+    if insumo.es_pintura:
+        insumo.lote = lote
 
     # Sumar la cantidad al stock actual
     insumo.cantidad_actual += datos.cantidad
@@ -40,9 +66,10 @@ def registrar_salida(db: Session, datos):
     if insumo.cantidad_actual < datos.cantidad:
         return None
 
-    # Registrar el movimiento de salida
+    # Registrar el movimiento de salida (guarda el lote activo solo si es pintura)
     nueva_salida = InsumoSalida(
         id_insumo = datos.id_insumo,
+        lote      = insumo.lote if insumo.es_pintura else None,
         fecha     = datetime.now(),
         encargado = datos.encargado,
         turno     = datos.turno,
@@ -61,7 +88,8 @@ def registrar_salida(db: Session, datos):
     verificar_stock_insumo(
         articulo        = insumo.articulo,
         cantidad_actual = float(insumo.cantidad_actual),
-        cantidad_minima = float(insumo.cantidad_minima)
+        cantidad_minima = float(insumo.cantidad_minima),
+        db              = db
     )
 
     return nueva_salida
@@ -76,6 +104,7 @@ def obtener_lista_insumos(db: Session):
         resultado.append({
             "id_insumo":       insumo.id_insumo,
             "tipo":            insumo.tipo,
+            "es_pintura":      insumo.es_pintura,
             "articulo":        insumo.articulo,
             "unidad":          insumo.unidad,
             "cantidad_actual": insumo.cantidad_actual,
@@ -96,6 +125,8 @@ def obtener_historial(db: Session, skip: int, limit: int):
                e.id_insumo,
                i.tipo                 AS tipo_insumo,
                i.articulo,
+               i.es_pintura,
+               e.lote,
                e.fecha,
                e.encargado,
                e.turno,
@@ -111,6 +142,8 @@ def obtener_historial(db: Session, skip: int, limit: int):
                s.id_insumo,
                i.tipo                AS tipo_insumo,
                i.articulo,
+               i.es_pintura,
+               s.lote,
                s.fecha,
                s.encargado,
                s.turno,
@@ -130,8 +163,10 @@ def obtener_historial(db: Session, skip: int, limit: int):
         if fila.tipo_movimiento == "entrada":
             historial.append({
                 "id_inventario_entrada": fila.id_movimiento,
-                "tipo_insumo":          fila.tipo_insumo,
-                "articulo":             fila.articulo,
+                "tipo_insumo":           fila.tipo_insumo,
+                "articulo":              fila.articulo,
+                "es_pintura":            bool(fila.es_pintura),
+                "lote":                  fila.lote,
                 "fecha":                 fila.fecha.strftime("%Y-%m-%d"),
                 "encargado":             fila.encargado,
                 "turno":                 fila.turno,
@@ -141,8 +176,9 @@ def obtener_historial(db: Session, skip: int, limit: int):
         else:
             historial.append({
                 "id_inventario_salida": fila.id_movimiento,
-                "tipo_insumo":           fila.tipo_insumo,
-                "articulo":              fila.articulo,
+                "tipo_insumo":          fila.tipo_insumo,
+                "articulo":             fila.articulo,
+                "lote":                 fila.lote,
                 "fecha":                fila.fecha.strftime("%Y-%m-%d"),
                 "encargado":            fila.encargado,
                 "turno":                fila.turno,
@@ -156,6 +192,7 @@ def obtener_historial(db: Session, skip: int, limit: int):
 def crear_insumo(db: Session, datos):
     nuevo_insumo = Insumo(
         tipo            = datos.tipo,
+        es_pintura      = datos.es_pintura,
         articulo        = datos.articulo,
         unidad          = datos.unidad,
         cantidad_actual = 0.00,
@@ -178,7 +215,39 @@ def editar_insumo(db: Session, id_insumo: int, datos):
     if not insumo:
         return None
 
+    # El lote solo se valida y se edita cuando el insumo es pintura.
+    # Si es_pintura llega en false, el lote guardado no se toca.
+    if datos.es_pintura:
+        lote_nuevo = (datos.lote or "").strip()
+        convierte_a_pintura = not insumo.es_pintura
+
+        # Solo puede ir vacío cuando el insumo todavía no tiene lote
+        if not lote_nuevo and (convierte_a_pintura or insumo.lote):
+            raise ValueError("El lote es obligatorio para pintura.")
+
+        if lote_nuevo and lote_nuevo != insumo.lote:
+            lote_repetido = db.query(InsumoEntrada).filter(
+                InsumoEntrada.id_insumo == id_insumo,
+                InsumoEntrada.lote == lote_nuevo
+            ).first()
+            if lote_repetido:
+                raise ValueError("Ese lote ya existe para este insumo.")
+
+            # Renombrar el lote en todo el historial de este insumo
+            if insumo.lote:
+                db.query(InsumoEntrada).filter(
+                    InsumoEntrada.id_insumo == id_insumo,
+                    InsumoEntrada.lote == insumo.lote
+                ).update({"lote": lote_nuevo})
+                db.query(InsumoSalida).filter(
+                    InsumoSalida.id_insumo == id_insumo,
+                    InsumoSalida.lote == insumo.lote
+                ).update({"lote": lote_nuevo})
+
+            insumo.lote = lote_nuevo
+
     insumo.tipo            = datos.tipo
+    insumo.es_pintura      = datos.es_pintura
     insumo.articulo        = datos.articulo
     insumo.unidad          = datos.unidad
     insumo.cantidad_minima = datos.cantidad_minima

@@ -278,7 +278,8 @@ def crear_registro_produccion(db: Session, datos):
             total_gruesas    = float(datos.total_gruesas),
             justificantes    = justificantes_notif,
             meta_deficiencia = float(meta_activa.deficiencia),
-            meta_periodo     = f"{meta_activa.mes.capitalize()} {meta_activa.anio}"
+            meta_periodo     = f"{meta_activa.mes.capitalize()} {meta_activa.anio}",
+            db               = db
         )
 
     return {

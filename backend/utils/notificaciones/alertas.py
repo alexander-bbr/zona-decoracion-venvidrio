@@ -4,20 +4,31 @@ import smtplib
 import os
 from email.message import EmailMessage
 from dotenv import load_dotenv
+from sqlalchemy.orm import Session
 
 load_dotenv()
 
-DESTINATARIOS = [d.strip() for d in os.environ.get("EMAIL_DESTINATARIOS", "").split(",")]
 
+def _enviar_correo(asunto: str, cuerpo: str, db: Session):
+    from backend.modules.gestion_usuarios.models import Usuario
 
-def _enviar_correo(asunto: str, cuerpo: str):
     remitente = os.environ.get("EMAIL_REMITENTE")
     password  = os.environ.get("EMAIL_PASSWORD")
+
+    destinatarios = [
+        u.correo for u in db.query(Usuario).filter(
+            Usuario.notificaciones == True,
+            Usuario.activo_usuario == True
+        ).all()
+    ]
+
+    if not destinatarios:
+        return
 
     msg = EmailMessage()
     msg["Subject"] = asunto
     msg["From"]    = remitente
-    msg["To"] = ", ".join(DESTINATARIOS)
+    msg["To"]      = ", ".join(destinatarios)
     msg.set_content(cuerpo)
 
     try:
@@ -28,7 +39,7 @@ def _enviar_correo(asunto: str, cuerpo: str):
         print(f"Error al enviar correo de alerta: {e}")
 
 
-def verificar_stock_insumo(articulo: str, cantidad_actual: float, cantidad_minima: float):
+def verificar_stock_insumo(articulo: str, cantidad_actual: float, cantidad_minima: float, db: Session):
     if cantidad_actual <= 0:
         _enviar_correo(
             asunto=f"⛔ STOCK AGOTADO: {articulo}",
@@ -37,7 +48,8 @@ def verificar_stock_insumo(articulo: str, cantidad_actual: float, cantidad_minim
                 f"Cantidad actual: {cantidad_actual}\n"
                 f"Cantidad mínima requerida: {cantidad_minima}\n\n"
                 f"Se requiere reposición inmediata."
-            )
+            ),
+            db=db
         )
     elif cantidad_actual <= cantidad_minima:
         _enviar_correo(
@@ -47,21 +59,23 @@ def verificar_stock_insumo(articulo: str, cantidad_actual: float, cantidad_minim
                 f"Cantidad actual: {cantidad_actual}\n"
                 f"Cantidad mínima requerida: {cantidad_minima}\n\n"
                 f"Se recomienda reponer el inventario."
-            )
+            ),
+            db=db
         )
 
 
 def verificar_deficiencia_produccion(
-    id_cabecera:    int,
-    fecha:          str,
-    turno:          int,
-    grupo:          str,
-    tecnico:        str,
-    deficiencia:    float,
-    total_gruesas:  float,
-    justificantes:  list,
+    id_cabecera:      int,
+    fecha:            str,
+    turno:            int,
+    grupo:            str,
+    tecnico:          str,
+    deficiencia:      float,
+    total_gruesas:    float,
+    justificantes:    list,
     meta_deficiencia: float,
-    meta_periodo:   str,
+    meta_periodo:     str,
+    db:               Session,
 ):
     if deficiencia < meta_deficiencia:
         return
@@ -90,9 +104,38 @@ def verificar_deficiencia_produccion(
             f"{'='*20}\n"
             f"MÉTRICAS DE PÉRDIDA\n"
             f"Total gruesas recibidas por maquinas decoradoras:     {round(total_gruesas, 2)}\n"
-            f"Deficiencia de Producción:       {round(deficiencia, 2)}%\n"        
+            f"Deficiencia de Producción:       {round(deficiencia, 2)}%\n"
             f"{'='*20}\n"
             f"JUSTIFICANTES POR MOLDE\n"
             f"{detalle_justificantes}"
-        )
+        ),
+        db=db
     )
+
+
+def verificar_stock_pantalla(nombre: str, cantidad_actual: int, cantidad_minima: int, notificaciones: bool, db: Session):
+    if not notificaciones:
+        return
+
+    if cantidad_actual <= 0:
+        _enviar_correo(
+            asunto=f"⛔ STOCK AGOTADO: {nombre}",
+            cuerpo=(
+                f"La pantalla '{nombre}' se ha agotado completamente.\n\n"
+                f"Cantidad actual: {cantidad_actual}\n"
+                f"Cantidad mínima requerida: {cantidad_minima}\n\n"
+                f"Se requiere reposición inmediata."
+            ),
+            db=db
+        )
+    elif cantidad_actual <= cantidad_minima:
+        _enviar_correo(
+            asunto=f"⚠️ STOCK MÍNIMO: {nombre}",
+            cuerpo=(
+                f"La pantalla '{nombre}' ha alcanzado o bajado del nivel mínimo.\n\n"
+                f"Cantidad actual: {cantidad_actual}\n"
+                f"Cantidad mínima requerida: {cantidad_minima}\n\n"
+                f"Se recomienda reponer el inventario."
+            ),
+            db=db
+        )

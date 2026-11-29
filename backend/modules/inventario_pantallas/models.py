@@ -14,6 +14,8 @@ class Pantalla(Base):
     descripcion     = Column(String(255), nullable=False)
     tipo            = Column(String(50),  nullable=False)
     cantidad_actual = Column(Integer,     nullable=False, default=0)
+    cantidad_minima = Column(Integer,     nullable=False, default=10)      # ← NUEVO
+    notificaciones  = Column(Boolean,     nullable=False, default=True)    # ← NUEVO
     estado          = Column(Boolean,     nullable=False, default=True)
 
     entradas = relationship("PantallaEntrada", back_populates="pantalla")

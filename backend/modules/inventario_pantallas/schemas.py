@@ -6,31 +6,37 @@ from pydantic import BaseModel, Field
 # ─── PANTALLA ─────────────────────────────────────────────────────────────────
 
 class PantallaCrear(BaseModel):
-    nombre:      str  = Field(alias="nombre")
-    descripcion: str  = Field(alias="descripcion")
-    tipo:        str  = Field(alias="tipo")
-    estado:      bool = Field(alias="estado")
+    nombre:           str  = Field(alias="nombre")
+    descripcion:      str  = Field(alias="descripcion")
+    tipo:             str  = Field(alias="tipo")
+    cantidad_minima:  int  = Field(alias="cantidadMinima")
+    notificaciones:   bool = Field(alias="notificaciones")
+    estado:           bool = Field(alias="estado")
 
     class Config:
         allow_population_by_field_name = True
 
 
 class PantallaEditar(BaseModel):
-    nombre:      str  = Field(alias="nombre")
-    descripcion: str  = Field(alias="descripcion")
-    tipo:        str  = Field(alias="tipo")
-    estado:      bool = Field(alias="estado")
+    nombre:           str  = Field(alias="nombre")
+    descripcion:      str  = Field(alias="descripcion")
+    tipo:             str  = Field(alias="tipo")
+    cantidad_minima:  int  = Field(alias="cantidadMinima")
+    notificaciones:   bool = Field(alias="notificaciones")
+    estado:           bool = Field(alias="estado")
 
     class Config:
         allow_population_by_field_name = True
 
 
 class PantallaResponde(BaseModel):
-    id_pantalla: int  = Field(alias="idPantalla")
-    nombre:      str  = Field(alias="nombre")
-    descripcion: str  = Field(alias="descripcion")
-    tipo:        str  = Field(alias="tipo")
-    estado:      bool = Field(alias="estado")
+    id_pantalla:      int  = Field(alias="idPantalla")
+    nombre:           str  = Field(alias="nombre")
+    descripcion:      str  = Field(alias="descripcion")
+    tipo:             str  = Field(alias="tipo")
+    cantidad_minima:  int  = Field(alias="cantidadMinima")
+    notificaciones:   bool = Field(alias="notificaciones")
+    estado:           bool = Field(alias="estado")
 
     class Config:
         orm_mode                       = True
@@ -38,11 +44,13 @@ class PantallaResponde(BaseModel):
 
 
 class PantallaListaResponde(BaseModel):
-    id_pantalla:     int = Field(alias="idPantalla")
-    nombre:          str = Field(alias="nombre")
-    descripcion:     str = Field(alias="descripcion")
-    tipo:            str = Field(alias="tipo")
-    cantidad_actual: int = Field(alias="cantidad")
+    id_pantalla:      int  = Field(alias="idPantalla")
+    nombre:           str  = Field(alias="nombre")
+    descripcion:      str  = Field(alias="descripcion")
+    tipo:             str  = Field(alias="tipo")
+    cantidad_actual:  int  = Field(alias="cantidad")
+    cantidad_minima:  int  = Field(alias="cantidadMinima")
+    notificaciones:   bool = Field(alias="notificaciones")
 
     class Config:
         orm_mode                       = True

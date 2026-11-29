@@ -11,6 +11,8 @@ class Insumo(Base):
 
     id_insumo       = Column(Integer, primary_key=True, autoincrement=True)
     tipo            = Column(String(50), nullable=False)
+    es_pintura      = Column(Boolean, nullable=False, default=False)
+    lote            = Column(String(50), nullable=True)
     articulo        = Column(String(150), nullable=False)
     unidad          = Column(String(20), nullable=False)
     cantidad_actual = Column(Numeric(10, 2), nullable=False, default=0.00)
@@ -27,6 +29,7 @@ class InsumoEntrada(Base):
 
     id_inventario_entrada = Column(Integer, primary_key=True, autoincrement=True)
     id_insumo             = Column(Integer, ForeignKey("inventario_insumos.id_insumo"), nullable=False)
+    lote                  = Column(String(50), nullable=True)
     fecha                 = Column(DateTime, nullable=False)
     encargado             = Column(String(100), nullable=False)
     turno                 = Column(String(20), nullable=False)
@@ -42,6 +45,7 @@ class InsumoSalida(Base):
 
     id_inventario_salida = Column(Integer, primary_key=True, autoincrement=True)
     id_insumo            = Column(Integer, ForeignKey("inventario_insumos.id_insumo"), nullable=False)
+    lote                 = Column(String(50), nullable=True)
     fecha                = Column(DateTime, nullable=False)
     encargado            = Column(String(100), nullable=False)
     turno                = Column(String(20), nullable=False)

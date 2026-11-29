@@ -21,9 +21,16 @@ router = APIRouter(
 
 # 1. REGISTRAR ENTRADA DE INSUMO
 # Inserta el movimiento en inventario_insumos_entrada y suma al stock actual
+# Las reglas de lote que se incumplen responden 400 con su propio mensaje
 @router.post("/entradas", status_code=status.HTTP_201_CREATED)
 def registrar_entrada(datos: schemas.MovimientoEntradaCrear, db: Session = Depends(get_db)):
-    entrada = services.registrar_entrada(db, datos)
+    try:
+        entrada = services.registrar_entrada(db, datos)
+    except ValueError as error:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(error)
+        )
     if not entrada:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -98,10 +105,17 @@ def obtener_insumo(id_insumo: int, db: Session = Depends(get_db)):
 
 
 # 7. EDITAR INSUMO
-# Actualiza todos los campos del insumo excepto el ID
+# Actualiza los campos del insumo excepto el ID; si es pintura también renombra el lote activo
+# Las reglas de lote que se incumplen responden 400 con su propio mensaje
 @router.put("/{id_insumo}")
 def editar_insumo(id_insumo: int, datos: schemas.InsumoEditar, db: Session = Depends(get_db)):
-    insumo = services.editar_insumo(db, id_insumo, datos)
+    try:
+        insumo = services.editar_insumo(db, id_insumo, datos)
+    except ValueError as error:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(error)
+        )
     if not insumo:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

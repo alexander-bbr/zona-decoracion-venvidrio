@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from datetime import datetime
 
 from .models import Pantalla, PantallaEntrada, PantallaSalida
-
+from backend.utils.notificaciones.alertas import verificar_stock_pantalla
 
 def registrar_entrada(db: Session, datos):
     pantalla = db.query(Pantalla).filter(Pantalla.id_pantalla == datos.id_pantalla).first()
@@ -26,6 +26,15 @@ def registrar_entrada(db: Session, datos):
 
     db.commit()
     db.refresh(nueva_entrada)
+
+    verificar_stock_pantalla(
+        nombre          = pantalla.nombre,
+        cantidad_actual = pantalla.cantidad_actual,
+        cantidad_minima = pantalla.cantidad_minima,
+        notificaciones  = pantalla.notificaciones,
+        db              = db
+    )
+
     return nueva_entrada
 
 
@@ -51,6 +60,14 @@ def registrar_salida(db: Session, datos):
 
     db.commit()
     db.refresh(nueva_salida)
+
+    verificar_stock_pantalla(
+        nombre          = pantalla.nombre,
+        cantidad_actual = pantalla.cantidad_actual,
+        cantidad_minima = pantalla.cantidad_minima,
+        notificaciones  = pantalla.notificaciones
+    )
+
     return nueva_salida
 
 
@@ -63,17 +80,15 @@ def obtener_lista_pantallas(db: Session):
             "nombre":          p.nombre,
             "descripcion":     p.descripcion,
             "tipo":            p.tipo,
-            "cantidad_actual": p.cantidad_actual
+            "cantidad_actual": p.cantidad_actual,
+            "cantidad_minima": p.cantidad_minima,
+            "notificaciones":  p.notificaciones
         }
         for p in pantallas
     ]
 
 
 def obtener_historial(db: Session, skip: int, limit: int):
-    # Se usa SQL nativo con UNION ALL porque necesitamos mezclar dos tablas
-    # distintas, ordenarlas por fecha y paginar en una sola consulta.
-    # Hacerlo en Python implicaría traer todos los registros a memoria
-    # antes de poder paginar, lo cual no escala bien.
     query = """
         SELECT 'entrada'              AS tipo_movimiento,
                e.id_inventario_entrada AS id_movimiento,
@@ -147,6 +162,8 @@ def crear_pantalla(db: Session, datos):
         descripcion     = datos.descripcion,
         tipo            = datos.tipo,
         cantidad_actual = 0,
+        cantidad_minima = datos.cantidad_minima,
+        notificaciones  = datos.notificaciones,
         estado          = datos.estado
     )
     db.add(nueva_pantalla)
@@ -164,10 +181,12 @@ def editar_pantalla(db: Session, id_pantalla: int, datos):
     if not pantalla:
         return None
 
-    pantalla.nombre      = datos.nombre
-    pantalla.descripcion = datos.descripcion
-    pantalla.tipo        = datos.tipo
-    pantalla.estado      = datos.estado
+    pantalla.nombre          = datos.nombre
+    pantalla.descripcion     = datos.descripcion
+    pantalla.tipo            = datos.tipo
+    pantalla.cantidad_minima = datos.cantidad_minima
+    pantalla.notificaciones  = datos.notificaciones
+    pantalla.estado          = datos.estado
 
     db.commit()
     db.refresh(pantalla)

@@ -20,8 +20,9 @@ class Usuario(Base):
     apellidos = Column(String(100), nullable=False)
     telefono = Column(String(20), nullable=True)
     correo = Column(String(150), nullable=False, unique=True)
-    rol = Column(Enum("administrador", "operador", name="rol_enum"), nullable=False)
+    cargo = Column(Enum("administrador", "operador", name="cargo_enum"), nullable=False)
     activo_usuario = Column(Boolean, nullable=False, default=True)
+    notificaciones = Column(Boolean, nullable=False, default=True)
     creado_en = Column(DateTime(timezone=True), server_default=func.now())
 
     permisos = relationship("PermisoUsuario", back_populates="usuario")

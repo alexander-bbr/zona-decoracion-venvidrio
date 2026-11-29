@@ -112,7 +112,8 @@ Ruta 4: Historial de Movimiento
       "idInventarioEntrada": 1,       # number
       "tipoInsumo": "Cap-Sheet",      # string
       "articulo": "Cap-Sheet",        # string
-      "esPintura:" true               # boolean
+      "esPintura": true               # boolean
+      "lote": "ZX001",                # string
       "fecha": "2026-09-13",          # string
       "encargado": "Carlos Mendoza",  # string
       "turno": "Turno 1",             # string
@@ -123,6 +124,8 @@ Ruta 4: Historial de Movimiento
       "idInventarioSalida": 1,        # number
       "tipoInsumo": "Cap-Sheet",      # string
       "articulo": "Cap-Sheet",        # string
+      "esPintura": true               # boolean
+      "lote": "ZX001",                # string
       "fecha": "2026-09-13",          # string
       "encargado": "Carlos Mendoza",  # string
       "turno": "Turno 1",             # string

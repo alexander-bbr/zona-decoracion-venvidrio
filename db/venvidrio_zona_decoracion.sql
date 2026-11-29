@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 29-11-2026 a las 17:15:05
--- Versión del servidor: 10.11.16-MariaDB
--- Versión de PHP: 8.5.12
+-- Tiempo de generación: 29-11-2026 a las 23:13:32
+-- Versión del servidor: 10.4.32-MariaDB
+-- Versión de PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -292,6 +292,8 @@ INSERT INTO `gestion_productiva_salida` (`id_eficiencia`, `id_cabecera`, `total_
 CREATE TABLE `inventario_insumos` (
   `id_insumo` int(11) NOT NULL,
   `tipo` varchar(50) NOT NULL,
+  `es_pintura` tinyint(1) NOT NULL DEFAULT 0,
+  `lote` varchar(50) DEFAULT NULL,
   `articulo` varchar(150) NOT NULL,
   `unidad` varchar(20) NOT NULL,
   `cantidad_actual` decimal(10,2) NOT NULL DEFAULT 0.00,
@@ -303,33 +305,33 @@ CREATE TABLE `inventario_insumos` (
 -- Volcado de datos para la tabla `inventario_insumos`
 --
 
-INSERT INTO `inventario_insumos` (`id_insumo`, `tipo`, `articulo`, `unidad`, `cantidad_actual`, `cantidad_minima`, `estado`) VALUES
-(1, 'Pintura', 'SM 00-0200VT38 Blanco', 'Kilogramo', 100.00, 50.00, 1),
-(2, 'Pintura', 'SM 00-2208  - VT azul pepsi', 'Kilogramo', 100.00, 50.00, 1),
-(3, 'Pintura', 'SM 00-8255  - TA Rojo', 'Kilogramo', 100.00, 50.00, 1),
-(4, 'Malla', 'Malla 230', 'Rollo', 100.00, 50.00, 1),
-(5, 'Malla', 'Malla 220', 'Rollo', 100.00, 50.00, 1),
-(6, 'Malla', 'Malla 200', 'Rollo', 100.00, 50.00, 1),
-(7, 'Malla', 'Malla 165', 'Rollo', 100.00, 50.00, 1),
-(8, 'Malla', 'Malla 180', 'Rollo', 100.00, 50.00, 1),
-(9, 'Malla', 'Malla 160', 'Rollo', 100.00, 50.00, 1),
-(10, 'Malla', 'Malla 325', 'Rollo', 100.00, 50.00, 1),
-(11, 'Goma', 'Goma - Decoracion', 'N/A', 100.00, 50.00, 1),
-(12, 'Emulsion', 'Emulsion Foteco', '(4Kg)', 100.00, 50.00, 1),
-(13, 'Emulsion', 'Emulsion Ferro', '(10Kg)', 100.00, 50.00, 1),
-(14, 'Lecitina', 'Lecitina de Soya', 'Pipa', 100.00, 50.00, 1),
-(15, 'Pega', 'Pega Hercules (Amarilla)', 'Galon', 100.00, 50.00, 1),
-(16, 'Tirro', 'Tirro 1\"', 'N/A', 100.00, 50.00, 1),
-(17, 'Tirro', 'Tirro 2\"', 'N/A', 100.00, 50.00, 1),
-(18, 'cinta', 'Cinta Plástica de 2\"', 'N/A', 100.00, 50.00, 1),
-(19, 'Dicromato', 'Dicromato de Potacio', 'N/A', 100.00, 50.00, 1),
-(20, 'Fleje', 'Fleje 1718', 'Rollo', 100.00, 50.00, 1),
-(21, 'Stretch', 'Stretch-23-micras', 'Kilogramo', 100.00, 50.00, 1),
-(22, 'Cap-Sheet', 'Cap-Sheet', 'Kilogramo', 5.00, 50.00, 1),
-(23, 'Plástico Termo', 'TERMOENCOGIBLE DE 24\"', 'Kilogramo', 100.00, 50.00, 1),
-(24, 'Plástico Termo', 'TERMOENCOGIBLE DE 28\"', 'Kilogramo', 100.00, 50.00, 1),
-(25, 'prueba', 'ggg', 'string', 100.00, 50.00, 0),
-(26, 'emulsion', 'emulsion saati', 'galon', 8.00, 3.00, 1);
+INSERT INTO `inventario_insumos` (`id_insumo`, `tipo`, `es_pintura`, `lote`, `articulo`, `unidad`, `cantidad_actual`, `cantidad_minima`, `estado`) VALUES
+(1, 'Pintura', 1, 'lote001', 'SM 00-0200VT38 Blanco', 'Kilogramo', 100.00, 50.00, 1),
+(2, 'Pintura', 1, 'lote001', 'SM 00-2208  - VT azul pepsi', 'Kilogramo', 100.00, 50.00, 1),
+(3, 'Pintura', 1, 'lote001', 'SM 00-8255  - TA Rojo', 'Kilogramo', 100.00, 50.00, 1),
+(4, 'Malla', 0, NULL, 'Malla 230', 'Rollo', 100.00, 50.00, 1),
+(5, 'Malla', 0, NULL, 'Malla 220', 'Rollo', 100.00, 50.00, 1),
+(6, 'Malla', 0, NULL, 'Malla 200', 'Rollo', 100.00, 50.00, 1),
+(7, 'Malla', 0, NULL, 'Malla 165', 'Rollo', 100.00, 50.00, 1),
+(8, 'Malla', 0, NULL, 'Malla 180', 'Rollo', 100.00, 50.00, 1),
+(9, 'Malla', 0, NULL, 'Malla 160', 'Rollo', 100.00, 50.00, 1),
+(10, 'Malla', 0, NULL, 'Malla 325', 'Rollo', 100.00, 50.00, 1),
+(11, 'Goma', 0, NULL, 'Goma - Decoracion', 'N/A', 100.00, 50.00, 1),
+(12, 'Emulsion', 0, NULL, 'Emulsion Foteco', '(4Kg)', 100.00, 50.00, 1),
+(13, 'Emulsion', 0, NULL, 'Emulsion Ferro', '(10Kg)', 100.00, 50.00, 1),
+(14, 'Lecitina', 0, NULL, 'Lecitina de Soya', 'Pipa', 100.00, 50.00, 1),
+(15, 'Pega', 0, NULL, 'Pega Hercules (Amarilla)', 'Galon', 100.00, 50.00, 1),
+(16, 'Tirro', 0, NULL, 'Tirro 1\"', 'N/A', 100.00, 50.00, 1),
+(17, 'Tirro', 0, NULL, 'Tirro 2\"', 'N/A', 100.00, 50.00, 1),
+(18, 'cinta', 0, NULL, 'Cinta Plástica de 2\"', 'N/A', 100.00, 50.00, 1),
+(19, 'Dicromato', 0, NULL, 'Dicromato de Potacio', 'N/A', 100.00, 50.00, 1),
+(20, 'Fleje', 0, NULL, 'Fleje 1718', 'Rollo', 100.00, 50.00, 1),
+(21, 'Stretch', 0, NULL, 'Stretch-23-micras', 'Kilogramo', 100.00, 50.00, 1),
+(22, 'Cap-Sheet', 0, NULL, 'Cap-Sheet', 'Kilogramo', 5.00, 50.00, 1),
+(23, 'Plástico Termo', 0, NULL, 'TERMOENCOGIBLE DE 24\"', 'Kilogramo', 100.00, 50.00, 1),
+(24, 'Plástico Termo', 0, NULL, 'TERMOENCOGIBLE DE 28\"', 'Kilogramo', 100.00, 50.00, 1),
+(25, 'prueba', 0, NULL, 'ggg', 'string', 100.00, 50.00, 0),
+(26, 'emulsion', 0, NULL, 'emulsion saati', 'galon', 8.00, 3.00, 1);
 
 -- --------------------------------------------------------
 
@@ -340,6 +342,7 @@ INSERT INTO `inventario_insumos` (`id_insumo`, `tipo`, `articulo`, `unidad`, `ca
 CREATE TABLE `inventario_insumos_entrada` (
   `id_inventario_entrada` int(11) NOT NULL,
   `id_insumo` int(11) NOT NULL,
+  `lote` varchar(50) DEFAULT NULL,
   `fecha` datetime NOT NULL,
   `encargado` varchar(100) NOT NULL,
   `turno` varchar(20) NOT NULL,
@@ -351,15 +354,15 @@ CREATE TABLE `inventario_insumos_entrada` (
 -- Volcado de datos para la tabla `inventario_insumos_entrada`
 --
 
-INSERT INTO `inventario_insumos_entrada` (`id_inventario_entrada`, `id_insumo`, `fecha`, `encargado`, `turno`, `grupo`, `cantidad`) VALUES
-(1, 1, '2026-09-13 13:50:29', 'string', 'string', 'string', 5.05),
-(2, 2, '2026-09-13 14:15:49', 'string', 'string', 'string', 50.80),
-(3, 1, '2026-09-14 15:22:31', '222', 'Turno 1', 'Grupo A', 150.55),
-(4, 22, '2026-09-25 18:30:30', '222', 'Turno 1', 'Grupo A', 1.00),
-(5, 22, '2026-09-25 18:31:44', '222', 'Turno 1', 'Grupo A', 50.00),
-(6, 22, '2026-10-18 14:33:26', '222', 'Turno 1', 'Grupo A', 60.00),
-(7, 22, '2026-10-25 13:41:22', 'Javier', 'Turno 1', 'Grupo A', 105.00),
-(8, 26, '2026-11-04 14:36:37', 'olwald', 'Turno 1', 'Grupo A', 8.00);
+INSERT INTO `inventario_insumos_entrada` (`id_inventario_entrada`, `id_insumo`, `lote`, `fecha`, `encargado`, `turno`, `grupo`, `cantidad`) VALUES
+(1, 1, 'lote001', '2026-09-13 13:50:29', 'string', 'string', 'string', 5.05),
+(2, 2, 'lote001', '2026-09-13 14:15:49', 'string', 'string', 'string', 50.80),
+(3, 1, 'lote001', '2026-09-14 15:22:31', '222', 'Turno 1', 'Grupo A', 150.55),
+(4, 22, NULL, '2026-09-25 18:30:30', '222', 'Turno 1', 'Grupo A', 1.00),
+(5, 22, NULL, '2026-09-25 18:31:44', '222', 'Turno 1', 'Grupo A', 50.00),
+(6, 22, NULL, '2026-10-18 14:33:26', '222', 'Turno 1', 'Grupo A', 60.00),
+(7, 22, NULL, '2026-10-25 13:41:22', 'Javier', 'Turno 1', 'Grupo A', 105.00),
+(8, 26, NULL, '2026-11-04 14:36:37', 'olwald', 'Turno 1', 'Grupo A', 8.00);
 
 -- --------------------------------------------------------
 
@@ -370,6 +373,7 @@ INSERT INTO `inventario_insumos_entrada` (`id_inventario_entrada`, `id_insumo`, 
 CREATE TABLE `inventario_insumos_salida` (
   `id_inventario_salida` int(11) NOT NULL,
   `id_insumo` int(11) NOT NULL,
+  `lote` varchar(50) DEFAULT NULL,
   `fecha` datetime NOT NULL,
   `encargado` varchar(100) NOT NULL,
   `turno` varchar(20) NOT NULL,
@@ -381,13 +385,13 @@ CREATE TABLE `inventario_insumos_salida` (
 -- Volcado de datos para la tabla `inventario_insumos_salida`
 --
 
-INSERT INTO `inventario_insumos_salida` (`id_inventario_salida`, `id_insumo`, `fecha`, `encargado`, `turno`, `grupo`, `cantidad`) VALUES
-(1, 1, '2026-09-13 13:51:40', 'string', 'string', 'string', 1.05),
-(2, 2, '2026-09-13 14:16:20', 'string', 'string', 'string', 10.86),
-(3, 1, '2026-09-14 15:24:57', '222', 'Turno 2', 'Grupo A', 34.00),
-(4, 22, '2026-09-25 18:32:16', '222', 'Turno 1', 'Grupo A', 2.00),
-(5, 22, '2026-10-18 14:32:08', '222', 'Turno 1', 'Grupo A', 60.00),
-(6, 22, '2026-10-25 13:48:05', 'Miguel', 'Turno 1', 'Grupo A', 200.00);
+INSERT INTO `inventario_insumos_salida` (`id_inventario_salida`, `id_insumo`, `lote`, `fecha`, `encargado`, `turno`, `grupo`, `cantidad`) VALUES
+(1, 1, 'lote001', '2026-09-13 13:51:40', 'string', 'string', 'string', 1.05),
+(2, 2, 'lote001', '2026-09-13 14:16:20', 'string', 'string', 'string', 10.86),
+(3, 1, 'lote001', '2026-09-14 15:24:57', '222', 'Turno 2', 'Grupo A', 34.00),
+(4, 22, NULL, '2026-09-25 18:32:16', '222', 'Turno 1', 'Grupo A', 2.00),
+(5, 22, NULL, '2026-10-18 14:32:08', '222', 'Turno 1', 'Grupo A', 60.00),
+(6, 22, NULL, '2026-10-25 13:48:05', 'Miguel', 'Turno 1', 'Grupo A', 200.00);
 
 -- --------------------------------------------------------
 
@@ -401,6 +405,8 @@ CREATE TABLE `inventario_pantallas` (
   `descripcion` varchar(255) NOT NULL,
   `tipo` varchar(50) NOT NULL,
   `cantidad_actual` int(11) NOT NULL DEFAULT 0,
+  `cantidad_minima` int(11) NOT NULL DEFAULT 10,
+  `notificaciones` tinyint(1) NOT NULL DEFAULT 1,
   `estado` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -408,12 +414,12 @@ CREATE TABLE `inventario_pantallas` (
 -- Volcado de datos para la tabla `inventario_pantallas`
 --
 
-INSERT INTO `inventario_pantallas` (`id_pantalla`, `nombre`, `descripcion`, `tipo`, `cantidad_actual`, `estado`) VALUES
-(6, 'Pantalla Polar Light', 'Diseño para decoración de botella Polar Light', 'Cuerpo Blanco', 14, 1),
-(7, 'Pantalla Polarcita 222 ML', 'Diseño para decoración de botella Polarcita 222 ML', 'Malla 120T', 10, 1),
-(8, 'Pantalla Golden 350 ML', 'Diseño para decoración de botella Golden 350 ML', 'Malla 150T', 0, 1),
-(9, 'Pantalla Pepsi 350 ML', 'Diseño para decoración de botella Pepsi 350 ML', 'Malla 150T', 0, 1),
-(10, 'Pantalla Cerveza 330 RET', 'Diseño para decoración de botella Cerveza 330 RET', 'Malla 90T', 0, 1);
+INSERT INTO `inventario_pantallas` (`id_pantalla`, `nombre`, `descripcion`, `tipo`, `cantidad_actual`, `cantidad_minima`, `notificaciones`, `estado`) VALUES
+(6, 'Pantalla Polar Light', 'Diseño para decoración de botella Polar Light', 'Cuerpo Blanco', 14, 10, 1, 1),
+(7, 'Pantalla Polarcita 222 ML', 'Diseño para decoración de botella Polarcita 222 ML', 'Malla 120T', 10, 10, 1, 1),
+(8, 'Pantalla Golden 350 ML', 'Diseño para decoración de botella Golden 350 ML', 'Malla 150T', 0, 10, 1, 1),
+(9, 'Pantalla Pepsi 350 ML', 'Diseño para decoración de botella Pepsi 350 ML', 'Malla 150T', 0, 10, 1, 1),
+(10, 'Pantalla Cerveza 330 RET', 'Diseño para decoración de botella Cerveza 330 RET', 'Malla 90T', 0, 10, 1, 1);
 
 -- --------------------------------------------------------
 
@@ -769,22 +775,23 @@ CREATE TABLE `usuarios` (
   `apellidos` varchar(100) NOT NULL,
   `telefono` varchar(20) DEFAULT NULL,
   `correo` varchar(150) NOT NULL,
-  `rol` enum('administrador','operador') NOT NULL,
+  `cargo` enum('administrador','operador') NOT NULL,
   `activo_usuario` tinyint(1) NOT NULL DEFAULT 1,
-  `creado_en` timestamp NOT NULL DEFAULT current_timestamp()
+  `creado_en` timestamp NOT NULL DEFAULT current_timestamp(),
+  `notificaciones` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `usuarios`
 --
 
-INSERT INTO `usuarios` (`id_usuario`, `cedula`, `carnet_usuario`, `contrasena`, `nombres`, `apellidos`, `telefono`, `correo`, `rol`, `activo_usuario`, `creado_en`) VALUES
-(13, '30670857', '111', '$argon2id$v=19$m=65536,t=3,p=4$Q3u6fMBXG8gEHQIhfGUojg$Drm1LW+20g2J02h0dyKaQEoNoYJ8+oNb1zDS19NnQuI', 'Daniel', 'Perez', '04167383181', 'd30670857@gmail.com', 'administrador', 1, '2026-10-11 19:30:27'),
-(14, '30717851', '000', '$argon2id$v=19$m=65536,t=3,p=4$x/QQCA/JxHuixjEeobBEmQ$0CZI5aV04wf+KST8GKZ5wlQAzHuGFVHaceyRh8Wo7z0', 'Miguel Alexander', 'Bethancourt Briceño', '0412-1986816', 'mbethancourt2005@gmail.com', 'administrador', 1, '2026-10-19 01:02:21'),
-(15, '30670913', '222', '$argon2id$v=19$m=65536,t=3,p=4$NeLkqwwBYzKncudy7Vju+Q$e+oWBNu1NtFuypnR+XT4/FFJ12GhhxDsfwlA0pBxykA', 'Fabio David', 'Romero Vera', '0416-3660482', 'fabioromero7809@gmail.com', 'administrador', 1, '2026-10-19 01:04:28'),
-(16, '30535948', '333', '$argon2id$v=19$m=65536,t=3,p=4$m5xx0hIvYu5dueetuyocOg$7snVCHPBYCz4IzVrGEsKDS4OCPc3IL/NIZ9igWBZwYU', 'Jose Andrés', 'Faria Peñaloza', '412-8908379', 'josefaria1409@gmail.com', 'administrador', 1, '2026-10-19 01:06:31'),
-(17, '25302951', '555', '$argon2id$v=19$m=65536,t=3,p=4$qS4pQOJcSQ5BlkAI+ZPsEQ$TWOC0mZbbNmKCKDEjWwGmWXLYPwWwFMyRvJPEeJ2s2g', 'Simón', 'Garzo', '0414-7543342', 'simon@gmail.com', 'administrador', 1, '2026-10-23 22:55:16'),
-(18, '14718921', '112464', '$argon2id$v=19$m=65536,t=3,p=4$1pGZPv06bX5KQweYLPrRVg$fqnKoCr0PMslLmFPkyU3S4qYKQr/so9OV0+FH/H6ehY', 'Oswald', 'Rodríguez', '04122465082', 'oswald.rodriguez@venvidrio.com.ve', 'administrador', 1, '2026-11-04 17:58:39');
+INSERT INTO `usuarios` (`id_usuario`, `cedula`, `carnet_usuario`, `contrasena`, `nombres`, `apellidos`, `telefono`, `correo`, `cargo`, `activo_usuario`, `creado_en`, `notificaciones`) VALUES
+(13, '30670857', '111', '$argon2id$v=19$m=65536,t=3,p=4$Q3u6fMBXG8gEHQIhfGUojg$Drm1LW+20g2J02h0dyKaQEoNoYJ8+oNb1zDS19NnQuI', 'Daniel', 'Perez', '04167383181', 'd30670857@gmail.com', 'administrador', 1, '2026-10-11 19:30:27', 1),
+(14, '30717851', '000', '$argon2id$v=19$m=65536,t=3,p=4$x/QQCA/JxHuixjEeobBEmQ$0CZI5aV04wf+KST8GKZ5wlQAzHuGFVHaceyRh8Wo7z0', 'Miguel Alexander', 'Bethancourt Briceño', '0412-1986816', 'mbethancourt2005@gmail.com', 'administrador', 1, '2026-10-19 01:02:21', 1),
+(15, '30670913', '222', '$argon2id$v=19$m=65536,t=3,p=4$NeLkqwwBYzKncudy7Vju+Q$e+oWBNu1NtFuypnR+XT4/FFJ12GhhxDsfwlA0pBxykA', 'Fabio David', 'Romero Vera', '0416-3660482', 'fabioromero7809@gmail.com', 'administrador', 1, '2026-10-19 01:04:28', 1),
+(16, '30535948', '333', '$argon2id$v=19$m=65536,t=3,p=4$m5xx0hIvYu5dueetuyocOg$7snVCHPBYCz4IzVrGEsKDS4OCPc3IL/NIZ9igWBZwYU', 'Jose Andrés', 'Faria Peñaloza', '412-8908379', 'josefaria1409@gmail.com', 'administrador', 1, '2026-10-19 01:06:31', 1),
+(17, '25302951', '555', '$argon2id$v=19$m=65536,t=3,p=4$qS4pQOJcSQ5BlkAI+ZPsEQ$TWOC0mZbbNmKCKDEjWwGmWXLYPwWwFMyRvJPEeJ2s2g', 'Simón', 'Garzo', '0414-7543342', 'simon@gmail.com', 'administrador', 1, '2026-10-23 22:55:16', 1),
+(18, '14718921', '112464', '$argon2id$v=19$m=65536,t=3,p=4$1pGZPv06bX5KQweYLPrRVg$fqnKoCr0PMslLmFPkyU3S4qYKQr/so9OV0+FH/H6ehY', 'Oswald', 'Rodríguez', '04122465082', 'oswald.rodriguez@venvidrio.com.ve', 'administrador', 1, '2026-11-04 17:58:39', 1);
 
 --
 -- Índices para tablas volcadas

@@ -46,6 +46,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Registramos las rutas del módulo de gestión de usuarios
+app.include_router(gestion_usuarios_router)
+
 # Registramos las rutas del módulo de insumos
 app.include_router(insumos_router)
 
@@ -55,11 +58,6 @@ app.include_router(pantallas_router)
 # Registramos las rutas del módulo del rendimiento
 app.include_router(rendimiento_router)
 
-# Registramos las rutas del módulo de gestión de usuarios
-app.include_router(gestion_usuarios_router)
-
-# Registramos las rutas del módulo de autenticación
-app.include_router(auth_router)
 
 # Registramos las rutas del módulo de gestión productiva
 app.include_router(gestion_productiva_router)
@@ -72,3 +70,8 @@ app.include_router(justificantes_router)
 
 # Registramos las rutas del módulo de exportación
 app.include_router(exportacion_router)
+
+# Registramos las rutas del módulo de autenticación
+app.include_router(auth_router)
+
+

@@ -41,6 +41,15 @@ const API_USUARIOS = "http://127.0.0.1:8000/api/usuarios";
 const API_CATALOGO_PERMISOS =
   "http://127.0.0.1:8000/api/usuarios/permisos/catalogo";
 
+const convertirNombrePropio = (value: string): string =>
+  value
+    .toLocaleLowerCase("es")
+    .replace(
+      /(^|[\s'-])([^\s'-])/g,
+      (_match, separador: string, letra: string) =>
+        `${separador}${letra.toLocaleUpperCase("es")}`,
+    );
+
 export const EditarUsuario = () => {
   const { id } = useParams<{ id: string }>();
 
@@ -117,8 +126,8 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
         setFormData({
           cedula: usuarioDetail.usuario.cedula,
           carnetUsuario: usuarioDetail.usuario.carnet_usuario,
-          nombres: usuarioDetail.usuario.nombres,
-          apellidos: usuarioDetail.usuario.apellidos,
+          nombres: convertirNombrePropio(usuarioDetail.usuario.nombres),
+          apellidos: convertirNombrePropio(usuarioDetail.usuario.apellidos),
           telefono: usuarioDetail.usuario.telefono || "",
           correo: usuarioDetail.usuario.correo,
           cargo: usuarioDetail.usuario.cargo,
@@ -152,6 +161,11 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
         ...prev,
         activoUsuario: checked,
       }));
+    } else if (name === "nombres" || name === "apellidos") {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: convertirNombrePropio(value),
+      }));
     } else if (name === "cargo") {
       setFormData((prev) => ({
         ...prev,
@@ -180,6 +194,21 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
         idsPermisos: nuevosPermisos,
       };
     });
+  };
+
+  const todosLosPermisosSeleccionados =
+    catalogoPermisos.length > 0 &&
+    catalogoPermisos.every((permiso) =>
+      formData.idsPermisos.includes(permiso.id_permisom),
+    );
+
+  const handleAlternarTodosLosPermisos = () => {
+    setFormData((prev) => ({
+      ...prev,
+      idsPermisos: todosLosPermisosSeleccionados
+        ? []
+        : catalogoPermisos.map((permiso) => permiso.id_permisom),
+    }));
   };
 
   const isPermisoSeleccionado = (idPermiso: number): boolean => {
@@ -320,8 +349,8 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
           setFormData({
             cedula: usuarioDetail.usuario.cedula,
             carnetUsuario: usuarioDetail.usuario.carnet_usuario,
-            nombres: usuarioDetail.usuario.nombres,
-            apellidos: usuarioDetail.usuario.apellidos,
+            nombres: convertirNombrePropio(usuarioDetail.usuario.nombres),
+            apellidos: convertirNombrePropio(usuarioDetail.usuario.apellidos),
             telefono: usuarioDetail.usuario.telefono || "",
             correo: usuarioDetail.usuario.correo,
             cargo: usuarioDetail.usuario.cargo,
@@ -507,9 +536,21 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
 
         <fieldset className={styles.fieldset}>
           <legend className={styles.legend}>Permisología</legend>
-          <p className={styles.permisosDescripcion}>
-            Selecciona los permisos que tendrá el usuario en el sistema.
-          </p>
+          <div className={styles.permisosCabecera}>
+            <p className={styles.permisosDescripcion}>
+              Selecciona los permisos que tendrá el usuario en el sistema.
+            </p>
+            <button
+              type="button"
+              className={styles.alternarPermisos}
+              onClick={handleAlternarTodosLosPermisos}
+              disabled={cargandoPermisos || catalogoPermisos.length === 0}
+            >
+              {todosLosPermisosSeleccionados
+                ? "Desactivar todos"
+                : "Activar todos"}
+            </button>
+          </div>
 
           {cargandoPermisos ? (
             <div className={styles.loadingPermisos}>

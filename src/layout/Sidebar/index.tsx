@@ -87,7 +87,7 @@ export const Sidebar = ({ isOpen }: SidebarProps) => {
         <p>
           {user?.nombres} {user?.apellidos}
         </p>
-        <p>{user?.rol}</p>
+        <p>{user?.cargo}</p>
       </section>
 
       {/* === LINKS === */}

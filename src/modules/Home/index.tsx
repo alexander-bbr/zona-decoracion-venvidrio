@@ -20,7 +20,7 @@ export const Home = () => {
             ¡Bienvenido {user?.nombres} {user?.apellidos}!
           </h3>
 
-          <p className={styles.userRol}>{user?.rol}</p>
+          <p className={styles.userRol}>{user?.cargo}</p>
 
           <div className={styles.notificationWrapper}>
             <p className={styles.successMessage}>

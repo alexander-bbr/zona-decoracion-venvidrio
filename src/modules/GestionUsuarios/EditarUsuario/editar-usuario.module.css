@@ -160,7 +160,36 @@
 .permisosDescripcion {
   color: var(--secundary-color);
   font-size: 0.95rem;
+  margin: 0;
+}
+
+.permisosCabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   width: 100%;
+}
+
+.alternarPermisos {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #4a6cf7;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.alternarPermisos:hover:not(:disabled) {
+  background: #3b5bd5;
+}
+
+.alternarPermisos:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .modulosContainer {

@@ -11,7 +11,7 @@ interface User {
   carnetUsuario: string;
   nombres: string;
   apellidos: string;
-  rol: string;
+  cargo: string;
   permisos: Permiso[];
 }
 
@@ -73,7 +73,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
       console.log("Respuesta del servidor:", response.status);
 
-      const { access_token, rol, nombres, apellidos, permisos } = response.data;
+      const { access_token, cargo, nombres, apellidos, permisos } =
+        response.data;
 
       // Guardar el token
       localStorage.setItem("access_token", access_token);
@@ -86,7 +87,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         carnetUsuario,
         nombres: nombres || "Usuario",
         apellidos: apellidos || "",
-        rol: rol || "operador",
+        cargo: cargo || "operador",
         permisos: permisos || [],
       };
 
@@ -151,9 +152,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const hasRole = (roles: string | string[]): boolean => {
     if (!user) return false;
     if (typeof roles === "string") {
-      return user.rol === roles;
+      return user.cargo === roles;
     }
-    return roles.includes(user.rol);
+    return roles.includes(user.cargo);
   };
 
   const hasPermission = (modulo: string, accion: string): boolean => {

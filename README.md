@@ -62,7 +62,11 @@ Este proyecto tiene como propósito digitalizar y fortalecer la gestión interna
 
 ### 9. Sistema de Notificaciones
 
-- Envío de notificaciones mediante correo electrónico sobre stock bajo de inventario y sobre el rendimiento de la Zona de Decoración cuando esté por debajo de estándares establecidos.
+Envío de notificaciones mediante correo electrónico bajo las siguientes circunstancias:
+
+- Cuando un insumo tiene una cantidad actual igual o menor que su cantidad mínima establecida.
+- Cuando una pantallaa tiene una cantidad actual igual o menor que su cantidad mínima establecida (siempre que el campo de notificaciones esté activo).
+- Cuando un registro de Gestión Productiva de la Zona de Decoración está por debajo de la meta activa establecida.
 
 ### 10. Exportación de reportes
 

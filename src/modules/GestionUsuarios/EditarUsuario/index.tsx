@@ -18,7 +18,7 @@ type UsuarioDetail = {
     apellidos: string;
     telefono: string;
     correo: string;
-    rol: string;
+    cargo: string;
     activo_usuario: boolean;
   };
   permisos: PermisoCatalogo[];
@@ -31,7 +31,7 @@ type FormData = {
   apellidos: string;
   telefono: string;
   correo: string;
-  rol: string;
+  cargo: string;
   activoUsuario: boolean;
   contrasena: string;
   idsPermisos: number[];
@@ -60,7 +60,7 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
     apellidos: "",
     telefono: "",
     correo: "",
-    rol: "",
+    cargo: "",
     activoUsuario: true,
     contrasena: "",
     idsPermisos: [],
@@ -121,7 +121,7 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
           apellidos: usuarioDetail.usuario.apellidos,
           telefono: usuarioDetail.usuario.telefono || "",
           correo: usuarioDetail.usuario.correo,
-          rol: usuarioDetail.usuario.rol,
+          cargo: usuarioDetail.usuario.cargo,
           activoUsuario: usuarioDetail.usuario.activo_usuario,
           contrasena: "", // La contraseña se deja vacía para que sea opcional
           idsPermisos: usuarioDetail.permisos.map((p) => p.id_permisom),
@@ -152,10 +152,10 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
         ...prev,
         activoUsuario: checked,
       }));
-    } else if (name === "rol") {
+    } else if (name === "cargo") {
       setFormData((prev) => ({
         ...prev,
-        rol: value,
+        cargo: value,
       }));
     } else {
       setFormData((prev) => ({
@@ -255,8 +255,8 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
       setGuardando(false);
       return;
     }
-    if (!formData.rol) {
-      setError("Debes seleccionar un rol.");
+    if (!formData.cargo) {
+      setError("Debes seleccionar un cargo.");
       setGuardando(false);
       return;
     }
@@ -277,7 +277,7 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
         apellidos: formData.apellidos,
         telefono: formData.telefono,
         correo: formData.correo,
-        rol: formData.rol.toLowerCase(),
+        cargo: formData.cargo.toLowerCase(),
         activoUsuario: formData.activoUsuario,
         idsPermisos: formData.idsPermisos,
         // Si el campo está vacío, enviamos null. Si tiene valor, enviamos la contraseña.
@@ -324,7 +324,7 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
             apellidos: usuarioDetail.usuario.apellidos,
             telefono: usuarioDetail.usuario.telefono || "",
             correo: usuarioDetail.usuario.correo,
-            rol: usuarioDetail.usuario.rol,
+            cargo: usuarioDetail.usuario.cargo,
             activoUsuario: usuarioDetail.usuario.activo_usuario,
             contrasena: "",
             idsPermisos: usuarioDetail.permisos.map((p) => p.id_permisom),
@@ -440,17 +440,17 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
           </div>
 
           <div className={styles.inputWrapper}>
-            <label htmlFor="rol">
+            <label htmlFor="cargo">
               Cargo <span className={styles.requireSymbol}>*</span>
             </label>
             <select
-              id="rol"
-              name="rol"
-              value={formData.rol}
+              id="cargo"
+              name="cargo"
+              value={formData.cargo}
               onChange={handleChange}
               required
             >
-              <option value="">Selecciona un rol</option>
+              <option value="">Selecciona un cargo</option>
               <option value="administrador">Administrador</option>
               <option value="operador">Operador</option>
             </select>

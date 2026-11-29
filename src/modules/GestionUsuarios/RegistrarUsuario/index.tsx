@@ -16,7 +16,7 @@ type FormData = {
   apellidos: string;
   telefono: string;
   correo: string;
-  rol: string;
+  cargo: string;
   activoUsuario: boolean;
   contrasena: string;
   idsPermisos: number[];
@@ -35,7 +35,7 @@ export const RegistrarUsuario = () => {
     apellidos: "",
     telefono: "",
     correo: "",
-    rol: "",
+    cargo: "",
     activoUsuario: true,
     contrasena: "",
     idsPermisos: [],
@@ -81,10 +81,10 @@ export const RegistrarUsuario = () => {
         ...prev,
         activoUsuario: checked,
       }));
-    } else if (name === "rol") {
+    } else if (name === "cargo") {
       setFormData((prev) => ({
         ...prev,
-        rol: value,
+        cargo: value,
       }));
     } else {
       setFormData((prev) => ({
@@ -184,8 +184,8 @@ export const RegistrarUsuario = () => {
       setCargando(false);
       return;
     }
-    if (!formData.rol) {
-      setError("Debes seleccionar un rol.");
+    if (!formData.cargo) {
+      setError("Debes seleccionar un cargo.");
       setCargando(false);
       return;
     }
@@ -201,7 +201,7 @@ export const RegistrarUsuario = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          rol: formData.rol.toLowerCase(),
+          cargo: formData.cargo.toLowerCase(),
         }),
       });
 
@@ -232,7 +232,7 @@ export const RegistrarUsuario = () => {
       apellidos: "",
       telefono: "",
       correo: "",
-      rol: "",
+      cargo: "",
       activoUsuario: true,
       contrasena: "",
       idsPermisos: [],
@@ -338,17 +338,17 @@ export const RegistrarUsuario = () => {
           </div>
 
           <div className={styles.inputWrapper}>
-            <label htmlFor="rol">
+            <label htmlFor="cargo">
               Cargo <span className={styles.requireSymbol}>*</span>
             </label>
             <select
-              id="rol"
-              name="rol"
-              value={formData.rol}
+              id="cargo"
+              name="cargo"
+              value={formData.cargo}
               onChange={handleChange}
               required
             >
-              <option value="">Selecciona un rol</option>
+              <option value="">Selecciona un cargo</option>
               <option value="administrador">Administrador</option>
               <option value="operador">Operador</option>
             </select>

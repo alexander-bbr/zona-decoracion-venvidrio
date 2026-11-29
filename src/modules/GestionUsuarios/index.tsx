@@ -11,7 +11,7 @@ type Usuario = {
   apellidos: string;
   telefono: string;
   correo: string;
-  rol: string;
+  cargo: string;
   activo_usuario: boolean;
 };
 
@@ -194,7 +194,9 @@ export const GestionUsuarios = () => {
                         <td>{usuario.telefono || "—"}</td>
                         <td>{usuario.correo}</td>
                         <td>
-                          <span className={styles.rolBadge}>{usuario.rol}</span>
+                          <span className={styles.rolBadge}>
+                            {usuario.cargo}
+                          </span>
                         </td>
                         <td>
                           <span

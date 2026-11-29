@@ -1,4 +1,3 @@
-
 Ruta 1: Lisos por Fecha
 Endpoint: http://127.0.0.1:8000/api/rendimiento/lisos
 Método: GET
@@ -22,7 +21,9 @@ JSON (Respuesta en caso de error):
 }
 
 
+
 ---
+
 
 
 Ruta 2: Decorados por Fecha
@@ -60,12 +61,25 @@ Método: GET
 Parámetros de consulta: desde, hasta
 Ejemplo: http://127.0.0.1:8000/api/rendimiento/perdidos?desde=2026-09-01&hasta=2026-09-30
 
-
+Estructura de los datos que recibirá:
+{
+  "registrosPerdidos": [
+        {"fecha": "2026-09-01", "totalEnvasesPerdidos": 9664, "totalGruesasPerdidas": "67.11"}
+        {"fecha": "2026-09-02", "totalEnvasesPerdidos": 3520, "totalGruesasPerdidas": "24.44"},
+    ],
+  "totalEnvasesPerdidos": 314868,
+  "totalGruesasPerdidas": "2186.58"
+}
 
 JSON (Respuesta en caso de error):
 {
     "detail": "No se encontraron registros en el rango de fechas indicado."
 }
+
+
+
+---
+
 
 
 Ruta 4: Pantallas Fabricadas y Consumidas por Fecha

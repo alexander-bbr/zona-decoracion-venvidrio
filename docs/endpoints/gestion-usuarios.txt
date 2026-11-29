@@ -14,7 +14,8 @@ JSON (Envía el Frontend):
   "apellidos": "String",
   "telefono": "String",
   "correo": "String",
-  "rol": "administrador" | "operador",
+  "notificaciones" true                     # boolean
+  "cargo": "administrador" | "operador",
   "activoUsuario": true,
   "idsPermisos": [1, 2]
 }
@@ -63,7 +64,7 @@ Estructura de los datos que recibirá:
       "apellidos": "string",
       "telefono": "string",
       "correo": "string",
-      "rol": "string",
+      "cargo": "string",
       "activo_usuario": "boolean"
     }
   ]
@@ -90,7 +91,8 @@ Estructura de los datos que recibirá:
         "apellidos": "string",
         "telefono": "string",
         "correo": "string",
-        "rol": "string",
+        "notificaciones" true                     # boolean
+        "cargo": "string",
         "activo_usuario": "boolean",
       },
       "permisos": [
@@ -127,7 +129,8 @@ JSON (Envía el Frontend):
   "apellidos": "String",
   "telefono": "String",
   "correo": "String",
-  "rol": "administrador" | "operador",
+  "notificaciones" true                     # boolean
+  "cargo": "administrador" | "operador",
   "activoUsuario": true,
   "idsPermisos": [1, 2]
 }

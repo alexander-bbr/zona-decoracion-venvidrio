@@ -72,14 +72,16 @@ Ruta 3: Listar Inventario (Vista Principal)
       "nombre": "Pantalla ZTY",           # string
       "descripcion": "Modelito grande",   # string
       "tipo": "Malla 240",                # string
-      "cantidad": "120",                  # number (entero)
+      "cantidadActual": "120",            # number (entero)
+      "cantidadMinima": "20";             # number (entero)
     },
     {
       "idInsumo": 2,                      # number
       "nombre": "Pantalla ZTX",           # string
       "descripcion": "Modelito pequeño",  # string
       "tipo": "Malla 230",                # string
-      "cantidad": "45",                   # number (entero)
+      "cantidadActual": "45",             # number (entero)
+      "cantidadMinima": 20,               # number (entero)
     }
   ]
 
@@ -181,6 +183,8 @@ Ruta 5: Crear Pantalla
     "nombre": "Pantalla ZTY",           # string
     "descripcion": "Modelito grande",   # string
     "tipo": "Malla 240",                # string
+    "cantidadMinima": "20"              # number (entero)
+    "notificaciones": true              # boolean
     "estado": true                      # boolean
   }
 
@@ -201,7 +205,7 @@ Ruta 5: Crear Pantalla
 
 
 
-Ruta 6: Ver Insumo por ID
+Ruta 6: Ver Pantalla por ID
     Endpoint: http://127.0.0.1:8000/api/inventario-pantallas/{id_pantalla}
     Método: GET
 
@@ -211,6 +215,8 @@ Ruta 6: Ver Insumo por ID
     "nombre": "Pantalla ZTY",           # string
     "descripcion": "Modelito grande",   # string
     "tipo": "Malla 240",                # string
+    "cantidadMinima": "20",             # number (entero)
+    "notificaciones": true,             # boolean
     "estado": true                      # boolean
   }
 
@@ -233,6 +239,8 @@ Ruta 7: Editar Pantalla
     "nombre": "Pantalla ZTY",           # string
     "descripcion": "Modelito grande",   # string
     "tipo": "Malla 240",                # string
+    "cantidadMinima": "20",             # number (entero)
+    "notificaciones": true,             # boolean
     "estado": true                      # boolean
   }
 

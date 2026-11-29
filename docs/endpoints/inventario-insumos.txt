@@ -5,6 +5,7 @@ Ruta 1: Entradas de Insumo
   JSON (Envía el Frontend):
   {
     "idInsumo": 1,  (fk)              # number - Para este, se supone que el frontend tuvo que haber listado con el endpoint 3
+    "lote": "ZX001",                  # string (este campo puede enviarse vacío, ya que solo aparece para el usuario si esPintura era true)
     "encargado": "Carlos Mendoza",    # string
     "turno": "Turno 1",               # string
     "grupo": "Grupo A",               # string
@@ -61,27 +62,28 @@ Ruta 2: Salida de Insumo
 
 
 
-Ruta 3: Listar Inventario (Vista Principal)
+Ruta 3: Listar Inventario (Vista Principal y Listado para el registrado de la salida)
     Endpoint: http://127.0.0.1:8000/api/inventario-insumos
     Método: GET
 
   Estructura de los datos que recibirá:
   [
     {
-      "idInsumo": 1,               # number
-      "tipo": "Pintura",           # string
-      "articulo": "Esmalte Blanco",# string
-      "unidad": "Litros",          # string
-      "cantidadActual": "120.50",    # number
-      "cantidadMinima": "20.00"      # number
+      "idInsumo": 1,                  # number
+      "tipo": "Pintura",              # string
+      "esPintura": true,              # boolean
+      "articulo": "Esmalte Blanco",   # string
+      "unidad": "Litros",             # string
+      "cantidadActual": "120.50",     # number
+      "cantidadMinima": "20.00"       # number
     },
     {
-      "idInsumo": 2,               # number
-      "tipo": "Solvente",          # string
-      "articulo": "Tinner Standard",# string
-      "unidad": "Galones",         # string
-      "cantidadActual": "45.00",     # number
-      "cantidadMinima": "10.00"      # number
+      "idInsumo": 2,                  # number
+      "tipo": "Solvente",             # string
+      "articulo": "Tinner Standard",  # string
+      "unidad": "Galones",            # string
+      "cantidadActual": "45.00",      # number
+      "cantidadMinima": "10.00"       # number
     }
   ]
 
@@ -110,6 +112,7 @@ Ruta 4: Historial de Movimiento
       "idInventarioEntrada": 1,       # number
       "tipoInsumo": "Cap-Sheet",      # string
       "articulo": "Cap-Sheet",        # string
+      "esPintura:" true               # boolean
       "fecha": "2026-09-13",          # string
       "encargado": "Carlos Mendoza",  # string
       "turno": "Turno 1",             # string
@@ -178,11 +181,12 @@ Ruta 5: Crear Insumo
 
   JSON (Envía el Frontend):
   {
-    "tipo": "Pintura",            # string
-    "articulo": "Esmalte Blanco", # string
-    "unidad": "Litros",           # string
+    "tipo": "Pintura",              # string
+    "esPintura": true               # boolean
+    "articulo": "Esmalte Blanco",   # string
+    "unidad": "Litros",             # string
     "cantidadMinima": "20.00",      # number
-    "estado": true          # boolean
+    "estado": true                  # boolean
   }
 
   JSON (Respuesta en caso de éxito):
@@ -208,12 +212,14 @@ Ruta 6: Ver Insumo por ID
 
   Estructura de los datos que recibirá:
   {
-    "idInsumo": 1,                # number
-    "tipo": "Pintura",            # string
-    "articulo": "Esmalte Blanco", # string
-    "unidad": "Litros",           # string
+    "idInsumo": 1,                  # number
+    "tipo": "Pintura",              # string
+    "esPintura": true               # boolean
+    "lote": "ZX001",                # Este campo solo aparece para el usuario, si esPintura == true
+    "articulo": "Esmalte Blanco",   # string
+    "unidad": "Litros",             # string
     "cantidadMinima": "20.00",      # number
-    "estado": true          # boolean
+    "estado": true                  # boolean
   }
 
   JSON (Respuesta en caso de error):
@@ -233,6 +239,8 @@ Ruta 7: Editar Insumo
   JSON (Envía el Frontend):
   {
     "tipo": "Pintura",            # string
+    "esPintura": true             # boolean
+    "lote": "ZX001",              # Este campo solo aparece para el usuario, si esPintura == true
     "articulo": "Esmalte Blanco", # string
     "unidad": "Litros",           # string
     "cantidadMinima": "20.00",      # number

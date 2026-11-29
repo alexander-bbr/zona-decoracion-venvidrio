@@ -43,7 +43,7 @@ def login_usuario(db: Session, datos: LoginRequest):
     token = crear_token_acceso({
         "id_usuario": usuario.id_usuario,
         "carnet_usuario": usuario.carnet_usuario,
-        "rol": usuario.rol
+        "cargo": usuario.cargo
     })
 
     #COMENTARIO: consulta los permisos del usuario para incluirlos en la respuesta del login
@@ -57,7 +57,7 @@ def login_usuario(db: Session, datos: LoginRequest):
     return {
         "status": "success",
         "access_token": token,
-        "rol": usuario.rol,
+        "cargo": usuario.cargo,
         "nombres": usuario.nombres,
         "apellidos": usuario.apellidos,
         "permisos": [{"modulo": p.modulo, "accion": p.accion} for p in permisos]

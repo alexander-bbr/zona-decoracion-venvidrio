@@ -17,6 +17,7 @@ type FormData = {
   telefono: string;
   correo: string;
   cargo: string;
+  notificaciones: boolean;
   activoUsuario: boolean;
   contrasena: string;
   idsPermisos: number[];
@@ -45,6 +46,7 @@ export const RegistrarUsuario = () => {
     telefono: "",
     correo: "",
     cargo: "",
+    notificaciones: true,
     activoUsuario: true,
     contrasena: "",
     idsPermisos: [],
@@ -85,10 +87,10 @@ export const RegistrarUsuario = () => {
     const { name, value } = e.target;
     const checked = (e.target as HTMLInputElement).checked;
 
-    if (name === "activoUsuario") {
+    if (name === "activoUsuario" || name === "notificaciones") {
       setFormData((prev) => ({
         ...prev,
-        activoUsuario: checked,
+        [name]: checked,
       }));
     } else if (name === "nombres" || name === "apellidos") {
       setFormData((prev) => ({
@@ -262,6 +264,7 @@ export const RegistrarUsuario = () => {
       telefono: "",
       correo: "",
       cargo: "",
+      notificaciones: true,
       activoUsuario: true,
       contrasena: "",
       idsPermisos: [],
@@ -384,6 +387,20 @@ export const RegistrarUsuario = () => {
           </div>
 
           <div className={styles.inputWrapper}>
+            <label htmlFor="notificaciones">Envío de Notificaciones</label>
+            <div className={styles.checkboxWrapper}>
+              <input
+                id="notificaciones"
+                name="notificaciones"
+                type="checkbox"
+                checked={formData.notificaciones}
+                onChange={handleChange}
+                className={styles.checkboxEstado}
+              />
+            </div>
+          </div>
+
+          <div className={styles.inputWrapper}>
             <label htmlFor="activoUsuario">Estado</label>
             <div className={styles.checkboxWrapper}>
               <input
@@ -443,8 +460,8 @@ export const RegistrarUsuario = () => {
               disabled={cargandoPermisos || catalogoPermisos.length === 0}
             >
               {todosLosPermisosSeleccionados
-                ? "Desactivar todos"
-                : "Activar todos"}
+                ? "Desactivar Todos"
+                : "Activar Todos"}
             </button>
           </div>
 

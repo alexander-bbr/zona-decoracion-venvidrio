@@ -19,6 +19,7 @@ type UsuarioDetail = {
     telefono: string;
     correo: string;
     cargo: string;
+    notificaciones: boolean;
     activo_usuario: boolean;
   };
   permisos: PermisoCatalogo[];
@@ -32,6 +33,7 @@ type FormData = {
   telefono: string;
   correo: string;
   cargo: string;
+  notificaciones: boolean;
   activoUsuario: boolean;
   contrasena: string;
   idsPermisos: number[];
@@ -70,6 +72,7 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
     telefono: "",
     correo: "",
     cargo: "",
+    notificaciones: true,
     activoUsuario: true,
     contrasena: "",
     idsPermisos: [],
@@ -131,6 +134,7 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
           telefono: usuarioDetail.usuario.telefono || "",
           correo: usuarioDetail.usuario.correo,
           cargo: usuarioDetail.usuario.cargo,
+          notificaciones: usuarioDetail.usuario.notificaciones,
           activoUsuario: usuarioDetail.usuario.activo_usuario,
           contrasena: "", // La contraseña se deja vacía para que sea opcional
           idsPermisos: usuarioDetail.permisos.map((p) => p.id_permisom),
@@ -156,10 +160,10 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
     const { name, value } = e.target;
     const checked = (e.target as HTMLInputElement).checked;
 
-    if (name === "activoUsuario") {
+    if (name === "activoUsuario" || name === "notificaciones") {
       setFormData((prev) => ({
         ...prev,
-        activoUsuario: checked,
+        [name]: checked,
       }));
     } else if (name === "nombres" || name === "apellidos") {
       setFormData((prev) => ({
@@ -307,6 +311,7 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
         telefono: formData.telefono,
         correo: formData.correo,
         cargo: formData.cargo.toLowerCase(),
+        notificaciones: formData.notificaciones,
         activoUsuario: formData.activoUsuario,
         idsPermisos: formData.idsPermisos,
         // Si el campo está vacío, enviamos null. Si tiene valor, enviamos la contraseña.
@@ -354,6 +359,7 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
             telefono: usuarioDetail.usuario.telefono || "",
             correo: usuarioDetail.usuario.correo,
             cargo: usuarioDetail.usuario.cargo,
+            notificaciones: usuarioDetail.usuario.notificaciones,
             activoUsuario: usuarioDetail.usuario.activo_usuario,
             contrasena: "",
             idsPermisos: usuarioDetail.permisos.map((p) => p.id_permisom),
@@ -486,6 +492,20 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
           </div>
 
           <div className={styles.inputWrapper}>
+            <label htmlFor="notificaciones">Envío de Notificaciones</label>
+            <div className={styles.checkboxWrapper}>
+              <input
+                id="notificaciones"
+                name="notificaciones"
+                type="checkbox"
+                checked={formData.notificaciones}
+                onChange={handleChange}
+                className={styles.checkboxEstado}
+              />
+            </div>
+          </div>
+
+          <div className={styles.inputWrapper}>
             <label htmlFor="activoUsuario">Estado</label>
             <div className={styles.checkboxWrapper}>
               <input
@@ -547,8 +567,8 @@ const CargarUsuario = ({ idUsuario }: { idUsuario: string }) => {
               disabled={cargandoPermisos || catalogoPermisos.length === 0}
             >
               {todosLosPermisosSeleccionados
-                ? "Desactivar todos"
-                : "Activar todos"}
+                ? "Desactivar Todos"
+                : "Activar Todos"}
             </button>
           </div>
 

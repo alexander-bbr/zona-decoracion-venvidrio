@@ -14,7 +14,7 @@ JSON (Respuesta en caso de éxito):
 {
   "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c3VhcmlvIjoxMSwiY2FybmV0X3VzdWFyaW8iOiIwMDAiLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwiZXhwIjoxNzg5OTQyMzk2fQ.n8rWOw6IBZaq3c2bC7aNy7hRb032jcfZ1Uqj0ruBzdw",
   "token_type": "bearer",
-  "rol": "string",
+  "cargo": "string",
   "nombres": "string",
   "apellidos": "string",
   "permisos": [

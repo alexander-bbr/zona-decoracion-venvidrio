@@ -22,7 +22,7 @@ class PermisoLoginResponde(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
-    rol: str
+    cargo: str          # ← antes "rol"
     nombres: str
     apellidos: str
     permisos: List[PermisoLoginResponde]

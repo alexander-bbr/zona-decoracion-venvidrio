@@ -175,7 +175,7 @@
   padding: 10px 14px;
   border: none;
   border-radius: 8px;
-  background: #4a6cf7;
+  background: var(--primary-color);
   color: #ffffff;
   font-weight: 600;
   cursor: pointer;
@@ -184,7 +184,7 @@
 }
 
 .alternarPermisos:hover:not(:disabled) {
-  background: #3b5bd5;
+  background: #2563eb;
 }
 
 .alternarPermisos:disabled {

@@ -34,7 +34,7 @@ def login_endpoint(
     return {
         "access_token": resultado.get("access_token"),
         "token_type": "bearer",
-        "rol": resultado.get("rol"),
+        "cargo": resultado.get("cargo"),
         "nombres": resultado.get("nombres"),
         "apellidos": resultado.get("apellidos"),
         "permisos": resultado.get("permisos")

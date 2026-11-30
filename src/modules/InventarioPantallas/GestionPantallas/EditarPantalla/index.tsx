@@ -8,6 +8,8 @@ type Pantalla = {
   nombre: string;
   descripcion: string;
   tipo: string;
+  cantidadMinima: number;
+  notificaciones: boolean;
   estado: boolean;
 };
 
@@ -15,6 +17,8 @@ type FormData = {
   nombre: string;
   descripcion: string;
   tipo: string;
+  cantidadMinima: string;
+  notificaciones: boolean;
   estado: boolean;
 };
 
@@ -36,6 +40,8 @@ const CargarPantalla = ({ idPantalla }: { idPantalla: string }) => {
     nombre: "",
     descripcion: "",
     tipo: "",
+    cantidadMinima: "",
+    notificaciones: true,
     estado: true,
   });
   const [cargando, setCargando] = useState(true);
@@ -62,6 +68,8 @@ const CargarPantalla = ({ idPantalla }: { idPantalla: string }) => {
           nombre: pantalla.nombre,
           descripcion: pantalla.descripcion,
           tipo: pantalla.tipo,
+          cantidadMinima: String(pantalla.cantidadMinima),
+          notificaciones: pantalla.notificaciones,
           estado: pantalla.estado,
         });
       } catch (loadError) {
@@ -112,6 +120,15 @@ const CargarPantalla = ({ idPantalla }: { idPantalla: string }) => {
       setGuardando(false);
       return;
     }
+    if (
+      formData.cantidadMinima === "" ||
+      !Number.isInteger(Number(formData.cantidadMinima)) ||
+      Number(formData.cantidadMinima) < 0
+    ) {
+      setError("La cantidad mínima debe ser un entero no negativo.");
+      setGuardando(false);
+      return;
+    }
 
     try {
       const response = await fetch(`${API_PANTALLAS}/${idPantalla}`, {
@@ -121,6 +138,8 @@ const CargarPantalla = ({ idPantalla }: { idPantalla: string }) => {
           nombre: formData.nombre,
           descripcion: formData.descripcion,
           tipo: formData.tipo,
+          cantidadMinima: Number(formData.cantidadMinima),
+          notificaciones: formData.notificaciones,
           estado: formData.estado,
         }),
       });
@@ -154,6 +173,8 @@ const CargarPantalla = ({ idPantalla }: { idPantalla: string }) => {
           nombre: pantalla.nombre,
           descripcion: pantalla.descripcion,
           tipo: pantalla.tipo,
+          cantidadMinima: String(pantalla.cantidadMinima),
+          notificaciones: pantalla.notificaciones,
           estado: pantalla.estado,
         });
       }
@@ -219,6 +240,33 @@ const CargarPantalla = ({ idPantalla }: { idPantalla: string }) => {
               rows={3}
               required
             />
+          </div>
+
+          <div className={styles.inputWrapper}>
+            <label htmlFor="cantidadMinima">
+              Cantidad Mínima <span className={styles.requireSymbol}>*</span>
+            </label>
+            <input
+              id="cantidadMinima"
+              name="cantidadMinima"
+              type="number"
+              min="0"
+              step="1"
+              value={formData.cantidadMinima}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className={styles.checkboxWrapper}>
+            <input
+              id="notificaciones"
+              name="notificaciones"
+              type="checkbox"
+              checked={formData.notificaciones}
+              onChange={handleChange}
+            />
+            <label htmlFor="notificaciones">Notificaciones de bajo stock</label>
           </div>
 
           <div className={styles.checkboxWrapper}>

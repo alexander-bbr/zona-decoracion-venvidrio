@@ -6,7 +6,13 @@ type Pantalla = {
   nombre: string;
   descripcion: string;
   tipo: string;
-  cantidad: number;
+  cantidadActual: number;
+  cantidadMinima: number;
+};
+
+type PantallaRespuesta = Omit<Pantalla, "cantidadActual"> & {
+  cantidadActual?: number;
+  cantidad?: number;
 };
 
 const API_PANTALLAS = "http://127.0.0.1:8000/api/inventario-pantallas";
@@ -28,12 +34,24 @@ export const VerInventarioPantallas = () => {
             data?.detail ?? `Error al cargar inventario: ${response.status}`,
           );
         }
-        const data = (await response.json()) as Pantalla[];
-        const normalizados = data.map((pantalla) => ({
-          ...pantalla,
-          idPantalla: Number(pantalla.idPantalla),
-          cantidad: Number(pantalla.cantidad),
-        }));
+        const data = (await response.json()) as PantallaRespuesta[];
+        const normalizados = data.map((pantalla) => {
+          const cantidadActual =
+            pantalla.cantidadActual ?? pantalla.cantidad;
+          if (cantidadActual === undefined) {
+            throw new Error(
+              "La respuesta del inventario no incluye la cantidad actual.",
+            );
+          }
+          return {
+            idPantalla: Number(pantalla.idPantalla),
+            nombre: pantalla.nombre,
+            descripcion: pantalla.descripcion,
+            tipo: pantalla.tipo,
+            cantidadActual: Number(cantidadActual),
+            cantidadMinima: Number(pantalla.cantidadMinima),
+          };
+        });
         const ordenados = normalizados.sort(
           (a, b) =>
             a.tipo.localeCompare(b.tipo) || a.nombre.localeCompare(b.nombre),
@@ -52,7 +70,8 @@ export const VerInventarioPantallas = () => {
     void cargarPantallas();
   }, []);
 
-  const esBajoStock = (pantalla: Pantalla) => pantalla.cantidad <= 0;
+  const esBajoStock = (pantalla: Pantalla) =>
+    pantalla.cantidadActual <= pantalla.cantidadMinima;
 
   return (
     <section className={`content`}>
@@ -99,7 +118,7 @@ export const VerInventarioPantallas = () => {
                         <line x1="12" y1="9" x2="12" y2="13"></line>
                         <line x1="12" y1="17" x2="12.01" y2="17"></line>
                       </svg>
-                      <span>Sin stock</span>
+                      <span>Bajo stock</span>
                     </div>
                   ) : (
                     <span className={styles.badgeOk}>
@@ -130,7 +149,13 @@ export const VerInventarioPantallas = () => {
                   <div className={styles.dataItem}>
                     <span className={styles.dataLabel}>Cantidad actual</span>
                     <span className={styles.dataValue}>
-                      {pantalla.cantidad}
+                      {pantalla.cantidadActual}
+                    </span>
+                  </div>
+                  <div className={styles.dataItem}>
+                    <span className={styles.dataLabel}>Cantidad mínima</span>
+                    <span className={styles.dataValue}>
+                      {pantalla.cantidadMinima}
                     </span>
                   </div>
                 </div>

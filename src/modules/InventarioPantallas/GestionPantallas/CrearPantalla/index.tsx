@@ -7,6 +7,8 @@ type FormData = {
   nombre: string;
   descripcion: string;
   tipo: string;
+  cantidadMinima: string;
+  notificaciones: boolean;
   estado: boolean;
 };
 
@@ -18,6 +20,8 @@ export const CrearPantalla = () => {
     nombre: "",
     descripcion: "",
     tipo: "",
+    cantidadMinima: "",
+    notificaciones: true,
     estado: true,
   });
   const [error, setError] = useState("");
@@ -58,6 +62,15 @@ export const CrearPantalla = () => {
       setCargando(false);
       return;
     }
+    if (
+      formData.cantidadMinima === "" ||
+      !Number.isInteger(Number(formData.cantidadMinima)) ||
+      Number(formData.cantidadMinima) < 0
+    ) {
+      setError("La cantidad mínima debe ser un entero no negativo.");
+      setCargando(false);
+      return;
+    }
 
     try {
       const response = await fetch(API_PANTALLAS, {
@@ -67,6 +80,8 @@ export const CrearPantalla = () => {
           nombre: formData.nombre,
           descripcion: formData.descripcion,
           tipo: formData.tipo,
+          cantidadMinima: Number(formData.cantidadMinima),
+          notificaciones: formData.notificaciones,
           estado: formData.estado,
         }),
       });
@@ -96,6 +111,8 @@ export const CrearPantalla = () => {
       nombre: "",
       descripcion: "",
       tipo: "",
+      cantidadMinima: "",
+      notificaciones: true,
       estado: true,
     });
     setError("");
@@ -153,6 +170,33 @@ export const CrearPantalla = () => {
               rows={3}
               required
             />
+          </div>
+
+          <div className={styles.inputWrapper}>
+            <label htmlFor="cantidadMinima">
+              Cantidad Mínima <span className={styles.requireSymbol}>*</span>
+            </label>
+            <input
+              id="cantidadMinima"
+              name="cantidadMinima"
+              type="number"
+              min="0"
+              step="1"
+              value={formData.cantidadMinima}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className={styles.checkboxWrapper}>
+            <input
+              id="notificaciones"
+              name="notificaciones"
+              type="checkbox"
+              checked={formData.notificaciones}
+              onChange={handleChange}
+            />
+            <label htmlFor="notificaciones">Notificaciones de bajo stock</label>
           </div>
 
           <div className={styles.checkboxWrapper}>

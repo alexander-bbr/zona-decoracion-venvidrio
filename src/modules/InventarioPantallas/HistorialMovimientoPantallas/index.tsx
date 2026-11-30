@@ -21,6 +21,12 @@ const API_EXPORTAR_MOVIMIENTOS =
 
 const LIMIT = 50;
 
+const getTodayVenezuela = (): string => {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Caracas",
+  }).format(new Date());
+};
+
 export const HistorialMovimientoPantallas = () => {
   const [movimientos, setMovimientos] = useState<Movimiento[]>([]);
   const [cargando, setCargando] = useState(true);
@@ -76,7 +82,7 @@ export const HistorialMovimientoPantallas = () => {
   // === LÓGICA DE EXPORTACIÓN ===
   const abrirModalExportar = () => {
     // Establecer valores por defecto: hoy y hoy
-    const hoy = new Date().toISOString().split("T")[0];
+    const hoy = getTodayVenezuela();
     setFechaDesde(hoy);
     setFechaHasta(hoy);
     setErrorDescarga("");

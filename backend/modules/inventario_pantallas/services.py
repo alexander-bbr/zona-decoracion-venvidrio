@@ -65,7 +65,8 @@ def registrar_salida(db: Session, datos):
         nombre          = pantalla.nombre,
         cantidad_actual = pantalla.cantidad_actual,
         cantidad_minima = pantalla.cantidad_minima,
-        notificaciones  = pantalla.notificaciones
+        notificaciones  = pantalla.notificaciones,
+        db              = db
     )
 
     return nueva_salida

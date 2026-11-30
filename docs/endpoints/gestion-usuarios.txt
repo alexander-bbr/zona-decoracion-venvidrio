@@ -14,7 +14,7 @@ JSON (Envía el Frontend):
   "apellidos": "String",
   "telefono": "String",
   "correo": "String",
-  "notificaciones": true,
+  "notificaciones": true,                     # boolean
   "cargo": "administrador" | "operador",
   "activoUsuario": true,
   "idsPermisos": [1, 2]
@@ -91,7 +91,7 @@ Estructura de los datos que recibirá:
         "apellidos": "string",
         "telefono": "string",
         "correo": "string",
-        "notificaciones": "boolean",
+        "notificaciones": true,                     # boolean
         "cargo": "string",
         "activo_usuario": "boolean",
       },
@@ -129,7 +129,7 @@ JSON (Envía el Frontend):
   "apellidos": "String",
   "telefono": "String",
   "correo": "String",
-  "notificaciones": true,
+  "notificaciones": true,                     # boolean
   "cargo": "administrador" | "operador",
   "activoUsuario": true,
   "idsPermisos": [1, 2]

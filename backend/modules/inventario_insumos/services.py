@@ -105,6 +105,7 @@ def obtener_lista_insumos(db: Session):
             "id_insumo":       insumo.id_insumo,
             "tipo":            insumo.tipo,
             "es_pintura":      insumo.es_pintura,
+            "lote":            insumo.lote,
             "articulo":        insumo.articulo,
             "unidad":          insumo.unidad,
             "cantidad_actual": insumo.cantidad_actual,

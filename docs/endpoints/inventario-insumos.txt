@@ -72,6 +72,7 @@ Ruta 3: Listar Inventario (Vista Principal y Listado para el registrado de la sa
       "idInsumo": 1,                  # number
       "tipo": "Pintura",              # string
       "esPintura": true,              # boolean
+      "lote": "ZX001",                # boolean
       "articulo": "Esmalte Blanco",   # string
       "unidad": "Litros",             # string
       "cantidadActual": "120.50",     # number
@@ -80,6 +81,8 @@ Ruta 3: Listar Inventario (Vista Principal y Listado para el registrado de la sa
     {
       "idInsumo": 2,                  # number
       "tipo": "Solvente",             # string
+      "esPintura": true,              # boolean
+      "lote": "ZX001",                # boolean
       "articulo": "Tinner Standard",  # string
       "unidad": "Galones",            # string
       "cantidadActual": "45.00",      # number

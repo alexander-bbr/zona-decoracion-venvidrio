@@ -51,6 +51,7 @@ class InsumoListaResponde(BaseModel):
     id_insumo:       int            = Field(alias="idInsumo")
     tipo:            str            = Field(alias="tipo")
     es_pintura:      bool           = Field(alias="esPintura")
+    lote:            Optional[str]  = Field(default=None, alias="lote")
     articulo:        str            = Field(alias="articulo")
     unidad:          str            = Field(alias="unidad")
     cantidad_actual: Decimal        = Field(alias="cantidadActual")

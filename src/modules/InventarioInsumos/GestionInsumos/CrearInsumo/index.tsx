@@ -9,6 +9,7 @@ type FormData = {
   unidad: string;
   cantidadMinima: string;
   estado: boolean;
+  esPintura: boolean;
 };
 
 const API_INSUMOS = "http://127.0.0.1:8000/api/inventario-insumos";
@@ -21,6 +22,7 @@ export const CrearInsumo = () => {
     unidad: "",
     cantidadMinima: "",
     estado: true,
+    esPintura: false,
   });
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
@@ -74,6 +76,7 @@ export const CrearInsumo = () => {
           unidad: formData.unidad,
           cantidadMinima: Number(formData.cantidadMinima),
           estado: formData.estado,
+          esPintura: formData.esPintura,
         }),
       });
 
@@ -104,6 +107,7 @@ export const CrearInsumo = () => {
       unidad: "",
       cantidadMinima: "",
       estado: true,
+      esPintura: false,
     });
     setError("");
   };
@@ -176,6 +180,17 @@ export const CrearInsumo = () => {
               onChange={handleChange}
               required
             />
+          </div>
+
+          <div className={styles.checkboxWrapper}>
+            <input
+              id="esPintura"
+              name="esPintura"
+              type="checkbox"
+              checked={formData.esPintura}
+              onChange={handleChange}
+            />
+            <label htmlFor="esPintura">Es Pintura</label>
           </div>
 
           <div className={styles.checkboxWrapper}>

@@ -10,6 +10,8 @@ type Insumo = {
   unidad: string;
   cantidadMinima: number;
   estado: boolean;
+  esPintura: boolean;
+  lote: string | null;
 };
 
 type FormData = {
@@ -18,6 +20,8 @@ type FormData = {
   unidad: string;
   cantidadMinima: string;
   estado: boolean;
+  esPintura: boolean;
+  lote: string;
 };
 
 const API_INSUMOS = "http://127.0.0.1:8000/api/inventario-insumos";
@@ -40,6 +44,8 @@ const CargarInsumo = ({ idInsumo }: { idInsumo: string }) => {
     unidad: "",
     cantidadMinima: "",
     estado: true,
+    esPintura: false,
+    lote: "",
   });
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
@@ -67,6 +73,8 @@ const CargarInsumo = ({ idInsumo }: { idInsumo: string }) => {
           unidad: insumo.unidad,
           cantidadMinima: String(insumo.cantidadMinima),
           estado: insumo.estado,
+          esPintura: insumo.esPintura,
+          lote: insumo.lote ?? "",
         });
       } catch (loadError) {
         setError(
@@ -130,6 +138,8 @@ const CargarInsumo = ({ idInsumo }: { idInsumo: string }) => {
           unidad: formData.unidad,
           cantidadMinima: Number(formData.cantidadMinima),
           estado: formData.estado,
+          esPintura: formData.esPintura,
+          ...(formData.esPintura ? { lote: formData.lote.trim() } : {}),
         }),
       });
 
@@ -164,6 +174,8 @@ const CargarInsumo = ({ idInsumo }: { idInsumo: string }) => {
           unidad: insumo.unidad,
           cantidadMinima: String(insumo.cantidadMinima),
           estado: insumo.estado,
+          esPintura: insumo.esPintura,
+          lote: insumo.lote ?? "",
         });
       }
     } catch {
@@ -245,6 +257,33 @@ const CargarInsumo = ({ idInsumo }: { idInsumo: string }) => {
               required
             />
           </div>
+
+          <div className={styles.checkboxWrapper}>
+            <input
+              id="esPintura"
+              name="esPintura"
+              type="checkbox"
+              checked={formData.esPintura}
+              onChange={handleChange}
+            />
+            <label htmlFor="esPintura">Es Pintura</label>
+          </div>
+
+          {formData.esPintura && (
+            <div className={styles.inputWrapper}>
+              <label htmlFor="lote">
+                Lote <span className={styles.requireSymbol}>*</span>
+              </label>
+              <input
+                id="lote"
+                name="lote"
+                type="text"
+                value={formData.lote}
+                onChange={handleChange}
+                required
+              />
+            </div>
+          )}
 
           <div className={styles.checkboxWrapper}>
             <input

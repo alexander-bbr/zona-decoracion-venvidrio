@@ -6,6 +6,8 @@ import styles from "./salida-insumo.module.css";
 type Insumo = {
   idInsumo: number;
   tipo: string;
+  esPintura: boolean;
+  lote: string | null;
   articulo: string;
   unidad: string;
   cantidadActual: number;
@@ -195,6 +197,7 @@ export const SalidaInsumo = () => {
                 <option key={insumo.idInsumo} value={insumo.idInsumo}>
                   ({insumo.tipo}) - {insumo.articulo} --&gt;{" "}
                   {insumo.cantidadActual} {insumo.unidad}
+                  {insumo.esPintura ? ` - Lote: ${insumo.lote ?? "N/A"}` : ""}
                 </option>
               ))}
             </select>

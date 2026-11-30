@@ -4,6 +4,8 @@ import styles from "./ver-inventario-insumos.module.css";
 type Insumo = {
   idInsumo: number;
   tipo: string;
+  esPintura: boolean;
+  lote: string | null;
   articulo: string;
   unidad: string;
   cantidadActual: number;
@@ -81,6 +83,11 @@ export const VerInventarioInsumos = () => {
                   <div className={styles.cardInfoItemWrapper}>
                     <span className={styles.cardTipo}>{insumo.tipo}</span>
                     <span className={styles.cardId}>ID: {insumo.idInsumo}</span>
+                    {insumo.esPintura && (
+                      <span className={styles.cardLote}>
+                        Lote: {insumo.lote ?? "N/A"}
+                      </span>
+                    )}
                   </div>
 
                   {esBajoStock(insumo) ? (

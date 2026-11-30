@@ -6,6 +6,8 @@ type Movimiento = {
   idInventarioSalida?: number;
   tipoInsumo: string;
   articulo: string;
+  esPintura: boolean;
+  lote: string | null;
   fecha: string;
   encargado: string;
   turno: string;
@@ -197,6 +199,7 @@ export const HistorialMovimientoInsumos = () => {
                     <th>Tipo</th>
                     <th>Tipo Insumo</th>
                     <th>Artículo</th>
+                    <th>Lote</th>
                     <th>Fecha</th>
                     <th>Encargado</th>
                     <th>Turno</th>
@@ -225,6 +228,7 @@ export const HistorialMovimientoInsumos = () => {
                       </td>
                       <td>{mov.tipoInsumo}</td>
                       <td>{mov.articulo}</td>
+                      <td>{mov.esPintura ? mov.lote ?? "N/A" : "N/A"}</td>
                       <td>{mov.fecha}</td>
                       <td>{mov.encargado}</td>
                       <td>{mov.turno}</td>

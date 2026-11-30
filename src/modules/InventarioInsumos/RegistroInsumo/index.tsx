@@ -6,6 +6,8 @@ import styles from "./registro-insumo.module.css";
 type Insumo = {
   idInsumo: number;
   tipo: string;
+  esPintura: boolean;
+  lote: string | null;
   articulo: string;
   unidad: string;
   cantidadActual: number;
@@ -18,6 +20,7 @@ type FormData = {
   turno: string;
   grupo: string;
   cantidad: string;
+  lote: string;
 };
 
 const API_INSUMOS = "http://127.0.0.1:8000/api/inventario-insumos";
@@ -38,6 +41,7 @@ export const RegistroInsumo = () => {
     turno: "",
     grupo: "",
     cantidad: "",
+    lote: "",
   });
 
   const [error, setError] = useState("");
@@ -72,8 +76,19 @@ export const RegistroInsumo = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+      ...(name === "idInsumo" &&
+      !insumos.find((insumo) => insumo.idInsumo === Number(value))?.esPintura
+        ? { lote: "" }
+        : {}),
+    }));
   };
+
+  const insumoSeleccionado = insumos.find(
+    (insumo) => insumo.idInsumo === Number(formData.idInsumo),
+  );
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -106,6 +121,11 @@ export const RegistroInsumo = () => {
       setCargando(false);
       return;
     }
+    if (insumoSeleccionado?.esPintura && !formData.lote.trim()) {
+      setError("El lote es obligatorio para pintura.");
+      setCargando(false);
+      return;
+    }
 
     try {
       const response = await fetch(API_ENTRADAS, {
@@ -113,6 +133,7 @@ export const RegistroInsumo = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           idInsumo: Number(formData.idInsumo),
+          lote: insumoSeleccionado?.esPintura ? formData.lote.trim() : null,
           encargado: formData.encargado,
           turno: formData.turno,
           grupo: formData.grupo,
@@ -147,6 +168,7 @@ export const RegistroInsumo = () => {
       turno: "",
       grupo: "",
       cantidad: "",
+      lote: "",
     });
     setError("");
   };
@@ -180,10 +202,27 @@ export const RegistroInsumo = () => {
                 <option key={insumo.idInsumo} value={insumo.idInsumo}>
                   ({insumo.tipo}) - {insumo.articulo} --&gt;{" "}
                   {insumo.cantidadActual} {insumo.unidad}
+                  {insumo.esPintura ? ` - Lote: ${insumo.lote ?? "N/A"}` : ""}
                 </option>
               ))}
             </select>
           </div>
+
+          {insumoSeleccionado?.esPintura && (
+            <div className={styles.inputWrapper}>
+              <label htmlFor="lote">
+                Lote <span className={styles.requireSymbol}>*</span>
+              </label>
+              <input
+                id="lote"
+                name="lote"
+                type="text"
+                value={formData.lote}
+                onChange={handleChange}
+                required
+              />
+            </div>
+          )}
 
           <div className={styles.inputWrapper}>
             <label htmlFor="encargado">

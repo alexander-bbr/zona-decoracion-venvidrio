@@ -118,6 +118,8 @@ textarea {
 }
 
 .maquinaContainer {
+  flex: 1 1 30rem;
+  min-width: 0;
   padding: 1.5rem 1.5rem;
   border-radius: 8px;
   background: #dee3eb;
@@ -139,6 +141,7 @@ textarea {
 
 .entradaMaquina .inputWrapper {
   flex: 1;
+  min-width: 0;
 }
 
 /* Disminuye el tamño de los inputs innecesariamente largos en las máquinas */
@@ -196,6 +199,8 @@ textarea {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1rem;
+  flex: 1 1 100%;
+  min-width: 0;
 }
 
 /* Modelo del Envase */
@@ -337,16 +342,24 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
 }
 
 .justificanteRow {
   display: flex;
   align-items: flex-end;
   gap: 1rem;
+  min-width: 0;
 }
 
 .justificanteRow .inputWrapper {
   flex: 1;
+  min-width: 0;
+}
+
+.justificanteRow select {
+  width: 100%;
+  min-width: 0;
 }
 
 .deleteJustificanteButton {
@@ -499,10 +512,15 @@ textarea {
   padding: 1rem;
   background: #f8fafc;
   border-radius: 8px;
+  width: 100%;
 }
 
 input[readonly] {
   cursor: not-allowed;
+}
+
+.maquinaContainer select {
+  max-width: 180px;
 }
 
 @media (max-width: 760px) {
@@ -535,6 +553,12 @@ input[readonly] {
     align-items: stretch;
   }
 
+  .entradaMaquina input,
+  .maquinaContainer select {
+    width: 100%;
+    max-width: 100% !important;
+  }
+
   .deleteEntradaButton {
     height: 40px;
     width: 100%;
@@ -556,8 +580,4 @@ input[readonly] {
   .modelHeader {
     grid-template-columns: 1fr;
   }
-}
-
-.maquinaContainer select {
-  max-width: 180px !important;
 }

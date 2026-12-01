@@ -258,7 +258,7 @@ textarea {
 
 /* Advertencia / Aclaración */
 .warning {
-  grid-column: span 3;
+  grid-column: 1 / -1;
   margin: 0.8rem auto 1.8rem;
   padding: 1rem;
   background-color: #fff3cd;

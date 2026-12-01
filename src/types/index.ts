@@ -1,5 +1,6 @@
 export type DashboardDataItem = {
   date: string;
+  envasesSuministrados: number;
   envasesLisos: number;
   envasesDecorados: number;
   envasesPerdidos: number;
@@ -10,6 +11,7 @@ export type DashboardDataItem = {
 };
 
 export type VisibleMetrics = {
+  envasesSuministrados: boolean;
   envasesLisos: boolean;
   envasesDecorados: boolean;
   envasesPerdidos: boolean;
@@ -83,6 +85,18 @@ export type PantallasResponse = {
   totalConsumidas: number;
 };
 
+export type DecoradorasRegistro = {
+  fecha: string;
+  totalEnvases: number;
+  totalGruesas: string;
+};
+
+export type DecoradorasResponse = {
+  registrosDecoradoras: DecoradorasRegistro[];
+  totalEnvases: number;
+  totalGruesas: string;
+};
+
 //* Meta individual (para el listado y para la línea de referencia)
 export type Meta = {
   idMeta: number;
@@ -99,6 +113,8 @@ export type MetaActiva = {
 };
 
 export type Totales = {
+  totalEnvasesSuministrados: number;
+  totalGruesasSuministradas: string;
   totalEnvasesLisos: number;
   totalGruesasLisas: string;
   totalEnvasesDecorados: number;

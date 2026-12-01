@@ -18,6 +18,7 @@ import type {
 import styles from "./barras.module.css";
 
 const COLORS = {
+  envasesSuministrados: "#14b8a6",
   envasesLisos: "#f26c4f",
   envasesDecorados: "#3562d3",
   envasesPerdidos: "#e11d48",
@@ -89,6 +90,15 @@ export const Barras = ({ data, visibleMetrics, metaActiva }: BarrasProps) => {
             wrapperStyle={{ paddingBottom: "20px" }}
           />
 
+          {visibleMetrics.envasesSuministrados && (
+            <Bar
+              yAxisId="left"
+              dataKey="envasesSuministrados"
+              name="Envases Suministrados"
+              fill={COLORS.envasesSuministrados}
+              radius={[8, 8, 0, 0]}
+            />
+          )}
           {visibleMetrics.envasesLisos && (
             <Bar
               yAxisId="left"

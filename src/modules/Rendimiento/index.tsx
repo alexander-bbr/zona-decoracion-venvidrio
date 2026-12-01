@@ -13,6 +13,7 @@ import type {
   PerdidosResponse,
   RendimientoResponse,
   PantallasResponse,
+  DecoradorasResponse,
   Meta,
   MetaActiva,
 } from "../../types";
@@ -25,6 +26,7 @@ const chartOptions = [
 ];
 
 const visibleMetricLabels: Record<keyof VisibleMetrics, string> = {
+  envasesSuministrados: "Envases Suministrados",
   envasesLisos: "Envases Lisos",
   envasesDecorados: "Envases Decorados",
   envasesPerdidos: "Envases Perdidos",
@@ -37,6 +39,7 @@ const visibleMetricLabels: Record<keyof VisibleMetrics, string> = {
 
 //* Métricas que NO aplican al gráfico de Torta
 const TORTA_HIDDEN_METRICS: (keyof VisibleMetrics)[] = [
+  "envasesSuministrados",
   "envasesLisos",
   "pantallasFabricadas",
   "pantallasConsumidas",
@@ -71,6 +74,8 @@ const getStartOfYearVenezuela = (): string => {
 };
 
 const EMPTY_TOTALES: Totales = {
+  totalEnvasesSuministrados: 0,
+  totalGruesasSuministradas: "0",
   totalEnvasesLisos: 0,
   totalGruesasLisas: "0",
   totalEnvasesDecorados: 0,
@@ -91,6 +96,7 @@ export const Rendimiento = () => {
   const [toDate, setToDate] = useState(todayVenezuela);
   const [chartType, setChartType] = useState<ChartType>("lineal");
   const [visibleMetrics, setVisibleMetrics] = useState<VisibleMetrics>({
+    envasesSuministrados: true,
     envasesLisos: true,
     envasesDecorados: true,
     envasesPerdidos: true,
@@ -122,6 +128,7 @@ export const Rendimiento = () => {
           perdidosRes,
           rendimientoRes,
           pantallasRes,
+          decoradorasRes,
           metasRes,
         ] = await Promise.all([
           fetch(`${baseUrl}/lisos?${query}`),
@@ -129,6 +136,7 @@ export const Rendimiento = () => {
           fetch(`${baseUrl}/perdidos?${query}`),
           fetch(`${baseUrl}/eficiencia-deficiencia?${query}`),
           fetch(`${baseUrl}/pantallas?${query}`),
+          fetch(`${baseUrl}/decoradoras?${query}`),
           fetch(`${baseUrl}/metas`),
         ]);
 
@@ -140,17 +148,27 @@ export const Rendimiento = () => {
           return (await res.json()) as T;
         };
 
-        const [lisos, decorados, perdidos, rendimiento, pantallas, metas] =
-          await Promise.all([
-            parseSafe<LisosResponse>(lisosRes),
-            parseSafe<DecoradosResponse>(decoradosRes),
-            parseSafe<PerdidosResponse>(perdidosRes),
-            parseSafe<RendimientoResponse>(rendimientoRes),
-            parseSafe<PantallasResponse>(pantallasRes),
-            parseSafe<Meta[]>(metasRes),
-          ]);
+        const [
+          lisos,
+          decorados,
+          perdidos,
+          rendimiento,
+          pantallas,
+          decoradoras,
+          metas,
+        ] = await Promise.all([
+          parseSafe<LisosResponse>(lisosRes),
+          parseSafe<DecoradosResponse>(decoradosRes),
+          parseSafe<PerdidosResponse>(perdidosRes),
+          parseSafe<RendimientoResponse>(rendimientoRes),
+          parseSafe<PantallasResponse>(pantallasRes),
+          parseSafe<DecoradorasResponse>(decoradorasRes),
+          parseSafe<Meta[]>(metasRes),
+        ]);
 
         setTotales({
+          totalEnvasesSuministrados: decoradoras?.totalEnvases ?? 0,
+          totalGruesasSuministradas: decoradoras?.totalGruesas ?? "0",
           totalEnvasesLisos: lisos?.totalEnvasesLisos ?? 0,
           totalGruesasLisas: lisos?.totalGruesasLisas ?? "0",
           totalEnvasesDecorados: decorados?.totalEnvasesDecorados ?? 0,
@@ -174,6 +192,7 @@ export const Rendimiento = () => {
         //* Helper para inicializar un item con todos los campos en 0
         const initItem = (fecha: string): DashboardDataItem => ({
           date: fecha,
+          envasesSuministrados: 0,
           envasesLisos: 0,
           envasesDecorados: 0,
           envasesPerdidos: 0,
@@ -183,10 +202,26 @@ export const Rendimiento = () => {
           deficiencia: 0,
         });
 
+        decoradoras?.registrosDecoradoras.forEach((r) => {
+          const existing = map.get(r.fecha);
+          if (existing) {
+            existing.envasesSuministrados = r.totalEnvases;
+          } else {
+            const item = initItem(r.fecha);
+            item.envasesSuministrados = r.totalEnvases;
+            map.set(r.fecha, item);
+          }
+        });
+
         lisos?.registrosLisos.forEach((r) => {
-          const item = initItem(r.fecha);
-          item.envasesLisos = r.totalEnvasesLisos;
-          map.set(r.fecha, item);
+          const existing = map.get(r.fecha);
+          if (existing) {
+            existing.envasesLisos = r.totalEnvasesLisos;
+          } else {
+            const item = initItem(r.fecha);
+            item.envasesLisos = r.totalEnvasesLisos;
+            map.set(r.fecha, item);
+          }
         });
 
         decorados?.registrosDecorados.forEach((r) => {
@@ -438,6 +473,19 @@ export const Rendimiento = () => {
 
                   {/* Totales del período */}
                   <div className={styles.totalesContainer}>
+                    <p className={styles.totalItem}>
+                      <span className={styles.totalLabel}>
+                        Envases Suministrados:
+                      </span>{" "}
+                      <strong>
+                        {totales.totalEnvasesSuministrados.toLocaleString(
+                          "es-VE",
+                        )}
+                      </strong>{" "}
+                      <span className={styles.totalGruesas}>
+                        ({totales.totalGruesasSuministradas} gruesas)
+                      </span>
+                    </p>
                     <p className={styles.totalItem}>
                       <span className={styles.totalLabel}>Envases Lisos:</span>{" "}
                       <strong>

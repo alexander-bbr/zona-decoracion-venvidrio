@@ -18,6 +18,7 @@ import type {
 import styles from "./lineal.module.css";
 
 const COLORS = {
+  envasesSuministrados: "#14b8a6",
   envasesLisos: "#f26c4f",
   envasesDecorados: "#3562d3",
   envasesPerdidos: "#e11d48",
@@ -89,6 +90,17 @@ export const Lineal = ({ data, visibleMetrics, metaActiva }: LinealProps) => {
             wrapperStyle={{ paddingBottom: "20px" }}
           />
 
+          {visibleMetrics.envasesSuministrados && (
+            <Line
+              yAxisId="left"
+              type="monotone"
+              dataKey="envasesSuministrados"
+              name="Envases Suministrados"
+              stroke={COLORS.envasesSuministrados}
+              strokeWidth={3}
+              dot={false}
+            />
+          )}
           {visibleMetrics.envasesLisos && (
             <Line
               yAxisId="left"

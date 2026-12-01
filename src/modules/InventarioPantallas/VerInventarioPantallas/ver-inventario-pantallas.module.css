@@ -160,9 +160,3 @@
   padding: 3rem;
   font-size: 1.1rem;
 }
-
-@media (max-width: 760px) {
-  .card {
-    max-width: 90%;
-  }
-}

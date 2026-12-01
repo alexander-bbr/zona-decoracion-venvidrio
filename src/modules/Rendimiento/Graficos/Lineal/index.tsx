@@ -19,9 +19,9 @@ import styles from "./lineal.module.css";
 
 const COLORS = {
   envasesSuministrados: "#14b8a6",
-  envasesLisos: "#f26c4f",
   envasesDecorados: "#3562d3",
   envasesPerdidos: "#e11d48",
+  envasesLisos: "#f26c4f",
   pantallasFabricadas: "#0ea5e9",
   pantallasConsumidas: "#f59e0b",
   eficiencia: "#7c3aed",

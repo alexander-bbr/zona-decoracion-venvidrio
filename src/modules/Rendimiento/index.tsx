@@ -27,13 +27,13 @@ const chartOptions = [
 
 const visibleMetricLabels: Record<keyof VisibleMetrics, string> = {
   envasesSuministrados: "Envases Suministrados",
-  envasesLisos: "Envases Lisos",
   envasesDecorados: "Envases Decorados",
   envasesPerdidos: "Envases Perdidos",
+  envasesLisos: "Envases Lisos",
   pantallasFabricadas: "Pantallas Fabricadas",
   pantallasConsumidas: "Pantallas Consumidas",
-  eficiencia: "Eficiencia (%)",
-  deficiencia: "Deficiencia (%)",
+  eficiencia: "Eficiencia Productiva (%)",
+  deficiencia: "Deficiencia Productiva (%)",
   meta: "Meta (%)",
 };
 
@@ -487,15 +487,6 @@ export const Rendimiento = () => {
                       </span>
                     </p>
                     <p className={styles.totalItem}>
-                      <span className={styles.totalLabel}>Envases Lisos:</span>{" "}
-                      <strong>
-                        {totales.totalEnvasesLisos.toLocaleString("es-VE")}
-                      </strong>{" "}
-                      <span className={styles.totalGruesas}>
-                        ({totales.totalGruesasLisas} gruesas)
-                      </span>
-                    </p>
-                    <p className={styles.totalItem}>
                       <span className={styles.totalLabel}>
                         Envases Decorados:
                       </span>{" "}
@@ -515,6 +506,15 @@ export const Rendimiento = () => {
                       </strong>{" "}
                       <span className={styles.totalGruesas}>
                         ({totales.totalGruesasPerdidas} gruesas)
+                      </span>
+                    </p>
+                    <p className={styles.totalItem}>
+                      <span className={styles.totalLabel}>Envases Lisos:</span>{" "}
+                      <strong>
+                        {totales.totalEnvasesLisos.toLocaleString("es-VE")}
+                      </strong>{" "}
+                      <span className={styles.totalGruesas}>
+                        ({totales.totalGruesasLisas} gruesas)
                       </span>
                     </p>
                     <p className={styles.totalItem}>
@@ -557,7 +557,8 @@ export const Rendimiento = () => {
                 </>
               ) : (
                 <p className={styles.noData}>
-                  No hay datos para el período seleccionado. Ajusta las fechas.
+                  No existen datos para el período seleccionado. Ajusta las
+                  fechas.
                 </p>
               )}
             </section>

@@ -130,7 +130,7 @@
 }
 
 .togglePassword {
-  padding: 0 1rem;
+  padding: 1rem 1rem;
   background: #e0e0e0;
   border: none;
   border-radius: 10px;
@@ -341,6 +341,12 @@
   .inputWrapper {
     flex: 1 1 100%;
     max-width: 100%;
+  }
+
+  /* Password */
+  .passwordWrapper {
+    display: flex;
+    flex-direction: column;
   }
 }
 

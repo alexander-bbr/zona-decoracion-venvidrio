@@ -196,6 +196,7 @@
   padding: 2rem 2rem 0rem;
 }
 .totalItem {
+  text-align: center;
   margin: 0;
   font-size: 0.98rem;
   color: var(--primary-text-color);

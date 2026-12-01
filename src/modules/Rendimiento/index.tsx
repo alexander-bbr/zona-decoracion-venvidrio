@@ -37,6 +37,7 @@ const visibleMetricLabels: Record<keyof VisibleMetrics, string> = {
 
 //* Métricas que NO aplican al gráfico de Torta
 const TORTA_HIDDEN_METRICS: (keyof VisibleMetrics)[] = [
+  "envasesLisos",
   "pantallasFabricadas",
   "pantallasConsumidas",
   "eficiencia",

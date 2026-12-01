@@ -16,7 +16,6 @@ import styles from "./torta.module.css";
 
 //* Mismos colores que Barras y Lineal para envases
 const COLORS = {
-  envasesLisos: "#f26c4f",
   envasesDecorados: "#3562d3",
   envasesPerdidos: "#e11d48",
 };
@@ -32,11 +31,6 @@ export const Torta = ({ visibleMetrics, totales }: TortaProps) => {
   //* Usamos los totales del período (no el último registro)
   const slices = [
     {
-      name: "Envases Lisos",
-      value: visibleMetrics.envasesLisos ? totales.totalEnvasesLisos : 0,
-      color: COLORS.envasesLisos,
-    },
-    {
       name: "Envases Decorados",
       value: visibleMetrics.envasesDecorados
         ? totales.totalEnvasesDecorados
@@ -49,6 +43,7 @@ export const Torta = ({ visibleMetrics, totales }: TortaProps) => {
       color: COLORS.envasesPerdidos,
     },
   ].filter((item) => item.value > 0);
+  const totalVisible = slices.reduce((total, slice) => total + slice.value, 0);
 
   if (slices.length === 0) {
     return (
@@ -84,7 +79,11 @@ export const Torta = ({ visibleMetrics, totales }: TortaProps) => {
             label={({ value }) => {
               const numValue =
                 typeof value === "number" ? value : Number(value);
-              return numValue.toLocaleString("es-VE");
+              const percentage = (numValue / totalVisible) * 100;
+              return `${numValue.toLocaleString("es-VE")} (${percentage.toLocaleString(
+                "es-VE",
+                { maximumFractionDigits: 1 },
+              )}%)`;
             }}
             labelLine
           >

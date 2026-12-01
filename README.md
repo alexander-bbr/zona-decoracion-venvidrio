@@ -27,7 +27,7 @@ Este proyecto tiene como propósito digitalizar y fortalecer la gestión interna
 ### 2. Análisis de Rendimiento
 
 - Visualización de indicadores claves de desempeño.
-- Establecimiento de metas de máximos de deficiencia en diferentes períodos de tiempo.
+- Establecimiento de metas de Eficiencia Productiva en diferentes períodos de tiempo.
 
 ### 3. Inventario de insumos
 

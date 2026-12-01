@@ -6,7 +6,7 @@ import styles from "./registrar-meta.module.css";
 type FormData = {
   anio: number;
   mes: string;
-  deficiencia: string;
+  eficiencia: string;
   estado: boolean;
 };
 
@@ -33,7 +33,7 @@ export const RegistrarMeta = () => {
   const [formData, setFormData] = useState<FormData>({
     anio: currentYear,
     mes: "enero",
-    deficiencia: "",
+    eficiencia: "",
     estado: false,
   });
   const [error, setError] = useState("");
@@ -73,14 +73,14 @@ export const RegistrarMeta = () => {
       setCargando(false);
       return;
     }
-    const defNum = Number(formData.deficiencia);
-    if (formData.deficiencia === "" || isNaN(defNum)) {
-      setError("La deficiencia debe ser un número.");
+    const defNum = Number(formData.eficiencia);
+    if (formData.eficiencia === "" || isNaN(defNum)) {
+      setError("La eficiencia debe ser un número.");
       setCargando(false);
       return;
     }
     if (defNum < 0 || defNum > 100) {
-      setError("La deficiencia debe estar entre 0 y 100.");
+      setError("La eficiencia debe estar entre 0 y 100.");
       setCargando(false);
       return;
     }
@@ -89,7 +89,7 @@ export const RegistrarMeta = () => {
     const datosEnviar = {
       anio: formData.anio,
       mes: formData.mes,
-      deficiencia: String(defNum),
+      eficiencia: String(defNum),
       estado: formData.estado,
     };
 
@@ -123,7 +123,7 @@ export const RegistrarMeta = () => {
     setFormData({
       anio: currentYear,
       mes: "enero",
-      deficiencia: "",
+      eficiencia: "",
       estado: false,
     });
     setError("");
@@ -176,17 +176,17 @@ export const RegistrarMeta = () => {
             </div>
 
             <div className={styles.inputWrapper}>
-              <label htmlFor="deficiencia">
-                Deficiencia (%) <span className={styles.requireSymbol}>*</span>
+              <label htmlFor="eficiencia">
+                Eficiencia (%) <span className={styles.requireSymbol}>*</span>
               </label>
               <input
-                id="deficiencia"
-                name="deficiencia"
+                id="eficiencia"
+                name="eficiencia"
                 type="number"
                 min="0"
                 max="100"
                 step="0.01"
-                value={formData.deficiencia}
+                value={formData.eficiencia}
                 onChange={handleChange}
                 required
               />

@@ -16,9 +16,9 @@ import styles from "./torta.module.css";
 
 //* Mismos colores que Barras y Lineal para envases
 const COLORS = {
-  envasesLisos: "#3562d3",
-  envasesDecorados: "#0a9c7d",
-  envasesPerdidos: "#f26c4f",
+  envasesLisos: "#f26c4f",
+  envasesDecorados: "#3562d3",
+  envasesPerdidos: "#e11d48",
 };
 
 type TortaProps = {

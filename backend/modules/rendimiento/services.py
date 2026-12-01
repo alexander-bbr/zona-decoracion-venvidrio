@@ -279,7 +279,7 @@ def registrar_meta(db: Session, datos):
     nueva_meta = MetaRendimiento(
         anio=datos.anio,
         mes=datos.mes.lower(),
-        deficiencia=datos.deficiencia,
+        eficiencia=datos.eficiencia,
         estado=datos.estado
     )
     db.add(nueva_meta)
@@ -308,7 +308,7 @@ def editar_meta(db: Session, id_meta: int, datos):
 
     meta_actual.anio = datos.anio
     meta_actual.mes = datos.mes.lower()
-    meta_actual.deficiencia = datos.deficiencia
+    meta_actual.eficiencia = datos.eficiencia
     meta_actual.estado = datos.estado
 
     try:
@@ -399,3 +399,37 @@ def obtener_rendimiento_moldes(db: Session, desde: date, hasta: date):
         })
 
     return data
+
+
+def obtener_decoradoras_por_fecha(db: Session, desde: date, hasta: date):
+    registros = db.query(
+        GestionProductivaCabecera.fecha,
+        func.sum(GestionProductivaCabecera.total_envases).label("total_envases"),
+        func.sum(GestionProductivaCabecera.total_gruesas).label("total_gruesas")
+    ).filter(
+        GestionProductivaCabecera.fecha >= desde,
+        GestionProductivaCabecera.fecha <= hasta
+    ).group_by(
+        GestionProductivaCabecera.fecha
+    ).order_by(
+        GestionProductivaCabecera.fecha.asc()
+    ).all()
+
+    if not registros:
+        raise HTTPException(status_code=404, detail="No se encontraron registros en el rango de fechas indicado.")
+
+    registros_decoradoras = [
+        {
+            "fecha": str(reg.fecha),
+            "totalEnvases": reg.total_envases,
+            "totalGruesas": str(round(reg.total_gruesas, 2))
+        }
+        for reg in registros
+    ]
+
+    return {
+        "registrosDecoradoras": registros_decoradoras,
+        "totalEnvases": sum(r["totalEnvases"] for r in registros_decoradoras),
+        "totalGruesas": str(round(sum(Decimal(r["totalGruesas"]) for r in registros_decoradoras), 2))
+    }
+

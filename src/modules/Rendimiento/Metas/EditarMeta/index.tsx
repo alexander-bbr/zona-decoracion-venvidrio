@@ -7,14 +7,14 @@ type Meta = {
   idMeta: number;
   anio: number;
   mes: string;
-  deficiencia: number;
+  eficiencia: number;
   estado: boolean;
 };
 
 type FormData = {
   anio: number;
   mes: string;
-  deficiencia: string;
+  eficiencia: string;
   estado: boolean;
 };
 
@@ -50,7 +50,7 @@ const CargarMeta = ({ idMeta }: { idMeta: string }) => {
   const [formData, setFormData] = useState<FormData>({
     anio: 0,
     mes: "enero",
-    deficiencia: "",
+    eficiencia: "",
     estado: false,
   });
   const [cargando, setCargando] = useState(true);
@@ -76,7 +76,7 @@ const CargarMeta = ({ idMeta }: { idMeta: string }) => {
         setFormData({
           anio: Number(meta.anio),
           mes: meta.mes,
-          deficiencia: String(meta.deficiencia),
+          eficiencia: String(meta.eficiencia),
           estado: Boolean(meta.estado),
         });
       } catch (loadError) {
@@ -126,14 +126,14 @@ const CargarMeta = ({ idMeta }: { idMeta: string }) => {
       setGuardando(false);
       return;
     }
-    const defNum = Number(formData.deficiencia);
-    if (formData.deficiencia === "" || isNaN(defNum)) {
-      setError("La deficiencia debe ser un número.");
+    const defNum = Number(formData.eficiencia);
+    if (formData.eficiencia === "" || isNaN(defNum)) {
+      setError("La eficiencia debe ser un número.");
       setGuardando(false);
       return;
     }
     if (defNum < 0 || defNum > 100) {
-      setError("La deficiencia debe estar entre 0 y 100.");
+      setError("La eficiencia debe estar entre 0 y 100.");
       setGuardando(false);
       return;
     }
@@ -141,7 +141,7 @@ const CargarMeta = ({ idMeta }: { idMeta: string }) => {
     const datosEnviar = {
       anio: formData.anio,
       mes: formData.mes,
-      deficiencia: defNum,
+      eficiencia: defNum,
       estado: formData.estado,
     };
 
@@ -181,7 +181,7 @@ const CargarMeta = ({ idMeta }: { idMeta: string }) => {
           setFormData({
             anio: Number(meta.anio),
             mes: meta.mes,
-            deficiencia: String(meta.deficiencia),
+            eficiencia: String(meta.eficiencia),
             estado: Boolean(meta.estado),
           });
         }
@@ -244,17 +244,17 @@ const CargarMeta = ({ idMeta }: { idMeta: string }) => {
             </div>
 
             <div className={styles.inputWrapper}>
-              <label htmlFor="deficiencia">
-                Deficiencia (%) <span className={styles.requireSymbol}>*</span>
+              <label htmlFor="eficiencia">
+                Eficiencia (%) <span className={styles.requireSymbol}>*</span>
               </label>
               <input
-                id="deficiencia"
-                name="deficiencia"
+                id="eficiencia"
+                name="eficiencia"
                 type="number"
                 min="0"
                 max="100"
                 step="0.01"
-                value={formData.deficiencia}
+                value={formData.eficiencia}
                 onChange={handleChange}
                 required
               />

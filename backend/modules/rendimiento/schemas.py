@@ -1,4 +1,4 @@
-# backend/modules/rendimiento/schemas.py  (parte de metas)
+# backend/modules/rendimiento/schemas.py
 
 from pydantic import BaseModel, Field
 from typing import Optional
@@ -8,7 +8,7 @@ from decimal import Decimal
 class MetaCrear(BaseModel):
     anio: int = Field(..., alias="anio")
     mes: str = Field(..., alias="mes")
-    deficiencia: Decimal = Field(..., alias="deficiencia")
+    eficiencia: Decimal = Field(..., alias="eficiencia")
     estado: bool = Field(default=False, alias="estado")
 
     class Config:
@@ -19,7 +19,7 @@ class MetaResponde(BaseModel):
     id_meta: int = Field(..., alias="idMeta")
     anio: int = Field(..., alias="anio")
     mes: str = Field(..., alias="mes")
-    deficiencia: Decimal = Field(..., alias="deficiencia")
+    eficiencia: Decimal = Field(..., alias="eficiencia")
     estado: bool = Field(..., alias="estado")
 
     class Config:

@@ -34,9 +34,9 @@ def obtener_produccion_por_fechas(
         GestionProductivaCabecera.turno,
         GestionProductivaCabecera.grupo,
         GestionProductivaCabecera.tecnico,
-        GestionProductivaCabecera.total_gruesas,
         GestionProductivaResultado.total_gruesas_lisas,
         GestionProductivaResultado.total_gruesas_decoradas,
+        GestionProductivaResultado.total_gruesas_perdidas,
         GestionProductivaResultado.eficiencia_productiva,
         GestionProductivaResultado.deficiencia_productiva
     ).join(
@@ -94,22 +94,28 @@ def obtener_produccion_por_fechas(
             if molde_item not in moldes_dict[id_cab]:
                 moldes_dict[id_cab].append(molde_item)
 
-    return [
-        {
+    resultado = []
+    for reg in registros:
+        lisas = reg.total_gruesas_lisas or Decimal("0.00")
+        decoradas = reg.total_gruesas_decoradas or Decimal("0.00")
+        perdidas = reg.total_gruesas_perdidas or Decimal("0.00")
+        
+        total_gruesas_reales = decoradas + perdidas
+
+        resultado.append({
             "Fecha":                reg.fecha.strftime("%d/%m/%Y") if reg.fecha else None,
             "Turno":                reg.turno,
             "Grupo":                reg.grupo,
             "Técnico":              reg.tecnico,
             "Moldes":               "\n".join(moldes_dict.get(reg.id_cabecera, [])),
-            "Total Gruesas":        reg.total_gruesas,
-            "Gruesas Lisas":        reg.total_gruesas_lisas,
-            "Gruesas Decoradas":    reg.total_gruesas_decoradas,
+            "Gruesas Lisas":        lisas,
+            "Total Gruesas":        total_gruesas_reales,
+            "Gruesas Decoradas":    decoradas,
+            "Gruesas Perdidas":     perdidas,
             "Eficiencia":           reg.eficiencia_productiva,
             "Deficiencia":          reg.deficiencia_productiva
-        }
-        for reg in registros
-    ]
-
+        })
+    return resultado
 
 #CONSULTA EL HISTORIAL DE MOVIMIENTOS DE INVENTARIO FILTRADO POR RANGO DE FECHAS
 #USA SQL NATIVO CON UNION ALL IGUAL QUE LA FUNCION EXISTENTE PERO SIN PAGINACION Y CON FILTRO DE FECHAS
@@ -118,6 +124,7 @@ def obtener_movimientos_inventario_por_fechas(db: Session, fecha_desde: date, fe
         SELECT 'Entrada'              AS tipo_movimiento,
                i.tipo                 AS tipo_insumo,
                i.articulo,
+               e.lote,
                e.fecha,
                e.encargado,
                e.turno,
@@ -132,6 +139,7 @@ def obtener_movimientos_inventario_por_fechas(db: Session, fecha_desde: date, fe
         SELECT 'Salida'              AS tipo_movimiento,
                i.tipo                AS tipo_insumo,
                i.articulo,
+               s.lote,
                s.fecha,
                s.encargado,
                s.turno,
@@ -151,6 +159,7 @@ def obtener_movimientos_inventario_por_fechas(db: Session, fecha_desde: date, fe
             "Tipo Movimiento":  fila.tipo_movimiento,
             "Tipo Insumo":      fila.tipo_insumo,
             "Artículo":         fila.articulo,
+            "Lote":             fila.lote if fila.lote else "N/A",
             "Fecha":            fila.fecha.strftime("%d/%m/%Y") if fila.fecha else None,
             "Encargado":        fila.encargado,
             "Turno":            fila.turno,
@@ -229,23 +238,27 @@ def exportar_gestion_productiva(
     if not datos:
         raise HTTPException(status_code=404, detail="No se encontraron registros en el rango de fechas indicado.")
 
-    # Formateamos las fechas para el título
     desde_str = fecha_desde.strftime("%d/%m/%Y")
     hasta_str = fecha_hasta.strftime("%d/%m/%Y")
     titulo = f"Historial de Gestión Productiva | Desde: {desde_str} Hasta: {hasta_str}"
 
-    columnas = ["Fecha", "Turno", "Grupo", "Técnico", "Moldes", "Total Gruesas", "Gruesas Lisas", "Gruesas Decoradas", "Eficiencia", "Deficiencia"]
+    columnas = [
+        "Fecha", "Turno", "Grupo", "Técnico", "Moldes", 
+        "Gruesas Lisas", "Total Gruesas", "Gruesas Decoradas", "Gruesas Perdidas", 
+        "Eficiencia", "Deficiencia"
+    ]
+
+    # Se agregan las formulas para Eficiencia y Deficiencia por cada fila
+    formulas = {
+        "Total Gruesas": "={Gruesas Decoradas}+{Gruesas Perdidas}",
+        "Eficiencia": "=IF({Total Gruesas}=0, 0, ({Gruesas Decoradas}/{Total Gruesas})*100)",
+        "Deficiencia": "=IF({Total Gruesas}=0, 0, ({Gruesas Perdidas}/{Total Gruesas})*100)"
+    }
 
     libro, hoja = crear_libro("Gestión Productiva")
     
-    
-    # Título en la fila 1, cabeceras en la 2
     escribir_cabecera(hoja, columnas, titulo=titulo, fila_inicio=1)
-    
-    # Datos empiezan en la fila 3
-    escribir_filas(hoja, datos, columnas, fila_inicio=3)
-    
-    # Totales empiezan a calcularse desde la fila 3
+    escribir_filas(hoja, datos, columnas, fila_inicio=3, formulas=formulas)
     escribir_totales(hoja, columnas, len(datos), fila_inicio=3)
 
     return libro_a_bytes(libro)
@@ -257,7 +270,7 @@ def exportar_movimientos_inventario(db: Session, fecha_desde: date, fecha_hasta:
     if not datos:
         raise HTTPException(status_code=404, detail="No se encontraron registros en el rango de fechas indicado.")
 
-    columnas = ["Tipo Movimiento", "Tipo Insumo", "Artículo", "Fecha", "Encargado", "Turno", "Grupo", "Cantidad"]
+    columnas = ["Tipo Movimiento", "Tipo Insumo", "Artículo", "Lote", "Fecha", "Encargado", "Turno", "Grupo", "Cantidad"]
 
     libro, hoja = crear_libro("Movimientos Inventario")
     escribir_cabecera(hoja, columnas)

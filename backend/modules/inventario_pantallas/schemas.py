@@ -64,7 +64,7 @@ class MovimientoEntradaCrear(BaseModel):
     encargado:   str = Field(alias="encargado")
     turno:       str = Field(alias="turno")
     grupo:       str = Field(alias="grupo")
-    cantidad:    int = Field(alias="cantidad")
+    cantidad:    int = Field(alias="cantidad", gt=0)
 
     class Config:
         allow_population_by_field_name = True

@@ -165,7 +165,7 @@ export const Rendimiento = () => {
         //* Buscamos la meta activa (solo debería haber una) y guardamos valor + mes
         const meta = metas?.find((m) => m.estado === true);
         setMetaActiva(
-          meta ? { valor: Number(meta.deficiencia), mes: meta.mes } : null,
+          meta ? { valor: Number(meta.eficiencia), mes: meta.mes } : null,
         );
 
         const map = new Map<string, DashboardDataItem>();

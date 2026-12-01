@@ -65,19 +65,19 @@ def verificar_stock_insumo(articulo: str, cantidad_actual: float, cantidad_minim
 
 
 def verificar_deficiencia_produccion(
-    id_cabecera:      int,
-    fecha:            str,
-    turno:            int,
-    grupo:            str,
-    tecnico:          str,
-    deficiencia:      float,
-    total_gruesas:    float,
-    justificantes:    list,
-    meta_deficiencia: float,
-    meta_periodo:     str,
-    db:               Session,
+    id_cabecera:     int,
+    fecha:           str,
+    turno:           int,
+    grupo:           str,
+    tecnico:         str,
+    eficiencia:      float,
+    total_gruesas:   float,
+    justificantes:   list,
+    meta_eficiencia: float,
+    meta_periodo:    str,
+    db:              Session,
 ):
-    if deficiencia < meta_deficiencia:
+    if eficiencia > meta_eficiencia:
         return
 
     detalle_justificantes = ""
@@ -87,13 +87,13 @@ def verificar_deficiencia_produccion(
             detalle_justificantes += f"    - {j}\n"
 
     _enviar_correo(
-        asunto=f"🚨 ALERTA DE PÉRDIDA EN PRODUCCIÓN — Turno {turno} | {fecha}",
+        asunto=f"🚨 ALERTA DE BAJA EFICIENCIA EN PRODUCCIÓN — Turno {turno} | {fecha}",
         cuerpo=(
-            f"Se ha detectado una deficiencia productiva igual o superior a la meta establecida.\n\n"
+            f"Se ha detectado una eficiencia productiva igual o inferior a la meta establecida.\n\n"
             f"{'='*20}\n"
             f"META ACTIVA\n"
             f"Período:          {meta_periodo}\n"
-            f"Límite:            {meta_deficiencia}%\n\n"
+            f"Límite:            {meta_eficiencia}%\n\n"
             f"{'='*20}\n"
             f"DATOS DEL TURNO\n"
             f"Registro N°:      {id_cabecera}\n"
@@ -102,9 +102,9 @@ def verificar_deficiencia_produccion(
             f"Grupo:             {grupo}\n"
             f"Técnico:          {tecnico}\n\n"
             f"{'='*20}\n"
-            f"MÉTRICAS DE PÉRDIDA\n"
+            f"MÉTRICAS DE PRODUCCIÓN\n"
             f"Total gruesas recibidas por maquinas decoradoras:     {round(total_gruesas, 2)}\n"
-            f"Deficiencia de Producción:       {round(deficiencia, 2)}%\n"
+            f"Eficiencia de Producción:       {round(eficiencia, 2)}%\n"
             f"{'='*20}\n"
             f"JUSTIFICANTES POR MOLDE\n"
             f"{detalle_justificantes}"

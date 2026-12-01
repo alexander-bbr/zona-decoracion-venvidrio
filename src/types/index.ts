@@ -88,7 +88,7 @@ export type Meta = {
   idMeta: number;
   anio: number;
   mes: string;
-  deficiencia: string;
+  eficiencia: string;
   estado: boolean;
 };
 

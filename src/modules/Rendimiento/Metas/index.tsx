@@ -6,7 +6,7 @@ type Meta = {
   idMeta: number;
   anio: number;
   mes: string;
-  deficiencia: string;
+  eficiencia: string;
   estado: boolean;
 };
 
@@ -35,8 +35,8 @@ export const Metas = () => {
         ...meta,
         idMeta: Number(meta.idMeta),
         anio: Number(meta.anio),
-        //* 'deficiencia' viene como string desde el backend ("85"), lo dejamos así.
-        deficiencia: String(meta.deficiencia),
+        //* 'eficiencia' viene como string desde el backend ("85"), lo dejamos así.
+        eficiencia: String(meta.eficiencia),
         estado: Boolean(meta.estado),
       }));
       //* Ordenar por año y mes, MÁS RECIENTES PRIMERO (descendente)
@@ -123,7 +123,7 @@ export const Metas = () => {
                     <tr>
                       <th>Año</th>
                       <th>Mes</th>
-                      <th>Deficiencia</th>
+                      <th>Eficiencia</th>
                       <th>Estado</th>
                     </tr>
                   </thead>
@@ -136,7 +136,7 @@ export const Metas = () => {
                       >
                         <td>{meta.anio}</td>
                         <td className={styles.capitalize}>{meta.mes}</td>
-                        <td>{meta.deficiencia}%</td>
+                        <td>{meta.eficiencia}%</td>
                         <td>
                           <span
                             className={

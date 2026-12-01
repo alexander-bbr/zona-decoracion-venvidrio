@@ -256,7 +256,7 @@ def crear_registro_produccion(db: Session, datos):
 
     # NOTIFICACIÓN DE DEFICIENCIA
     meta_activa = db.query(MetaRendimiento).filter(MetaRendimiento.estado == True).first()
-    if meta_activa and float(datos.resultado.deficiencia_productiva) >= float(meta_activa.deficiencia):
+    if meta_activa and float(datos.resultado.eficiencia_productiva) <= float(meta_activa.eficiencia):
         justificantes_notif = []
         for item in datos.justificantes:
             etiquetas = []
@@ -274,10 +274,10 @@ def crear_registro_produccion(db: Session, datos):
             turno            = datos.turno,
             grupo            = datos.grupo,
             tecnico          = datos.tecnico,
-            deficiencia      = float(datos.resultado.deficiencia_productiva),
+            eficiencia      = float(datos.resultado.eficiencia_productiva),
             total_gruesas    = float(datos.total_gruesas),
             justificantes    = justificantes_notif,
-            meta_deficiencia = float(meta_activa.deficiencia),
+            meta_eficiencia = float(meta_activa.eficiencia),
             meta_periodo     = f"{meta_activa.mes.capitalize()} {meta_activa.anio}",
             db               = db
         )
@@ -413,7 +413,7 @@ def actualizar_registro_produccion(db: Session, id_cabecera: int, datos):
 
     # NOTIFICACIÓN DE DEFICIENCIA
     meta_activa = db.query(MetaRendimiento).filter(MetaRendimiento.estado == True).first()
-    if meta_activa and float(datos.resultado.deficiencia_productiva) >= float(meta_activa.deficiencia):
+    if meta_activa and float(datos.resultado.eficiencia_productiva) <= float(meta_activa.eficiencia):
         justificantes_notif = []
         for item in datos.justificantes:
             etiquetas = []
@@ -431,11 +431,12 @@ def actualizar_registro_produccion(db: Session, id_cabecera: int, datos):
             turno            = datos.turno,
             grupo            = datos.grupo,
             tecnico          = datos.tecnico,
-            deficiencia      = float(datos.resultado.deficiencia_productiva),
+            eficiencia      = float(datos.resultado.eficiencia_productiva),
             total_gruesas    = float(datos.total_gruesas),
             justificantes    = justificantes_notif,
-            meta_deficiencia = float(meta_activa.deficiencia),
-            meta_periodo     = f"{meta_activa.mes.capitalize()} {meta_activa.anio}"
+            meta_eficiencia = float(meta_activa.eficiencia),
+            meta_periodo     = f"{meta_activa.mes.capitalize()} {meta_activa.anio}",
+            db               = db
         )
 
     return {

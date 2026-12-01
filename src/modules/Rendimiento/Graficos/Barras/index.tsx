@@ -18,14 +18,14 @@ import type {
 import styles from "./barras.module.css";
 
 const COLORS = {
-  envasesLisos: "#3562d3",
-  envasesDecorados: "#0a9c7d",
-  envasesPerdidos: "#f26c4f",
+  envasesLisos: "#f26c4f",
+  envasesDecorados: "#3562d3",
+  envasesPerdidos: "#e11d48",
   pantallasFabricadas: "#0ea5e9",
   pantallasConsumidas: "#f59e0b",
   eficiencia: "#7c3aed",
   deficiencia: "#d946ef",
-  meta: "#e11d48",
+  meta: "#009650",
 };
 
 //* Formatea un porcentaje: 85.0 -> "85", 85.5 -> "85.5", "85.50" -> "85.5"
@@ -163,7 +163,7 @@ export const Barras = ({ data, visibleMetrics, metaActiva }: BarrasProps) => {
               strokeWidth={2}
               ifOverflow="extendDomain"
               label={{
-                value: `Meta de Deficiencia (${capitalizar(
+                value: `Meta de Eficiencia (${capitalizar(
                   metaActiva.mes,
                 )}): ${formatearPorcentaje(metaActiva.valor)}%`,
                 position: "insideTopRight",

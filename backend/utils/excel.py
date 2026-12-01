@@ -81,7 +81,7 @@ def escribir_cabecera(hoja, columnas: list[str], titulo: str = None, fila_inicio
     alto_cabecera = max(max_lineas * 15, 24)
     hoja.row_dimensions[fila_inicio].height = alto_cabecera
 
-def escribir_filas(hoja, filas: list[dict], columnas: list[str], fila_inicio: int = 2):
+def escribir_filas(hoja, filas: list[dict], columnas: list[str], fila_inicio: int = 2, formulas: dict = None):
     max_lineas_global = 1
 
     for i, fila in enumerate(filas):
@@ -102,12 +102,27 @@ def escribir_filas(hoja, filas: list[dict], columnas: list[str], fila_inicio: in
 
         for col_num, clave in enumerate(columnas, start=2):
             valor = fila.get(clave)
+            
+            if formulas and clave in formulas:
+                formula_str = formulas[clave]
+                for c in columnas:
+                    letra_col = get_column_letter(columnas.index(c) + 2)
+                    formula_str = formula_str.replace(f"{{{c}}}", f"{letra_col}{fila_num}")
+                valor = formula_str
+
             celda = hoja.cell(row=fila_num, column=col_num, value=valor)
             celda.font      = EstilosExcel.fuente_datos
             celda.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
             celda.border    = EstilosExcel.borde_fino
             
-            if isinstance(valor, (int, float, Decimal)):
+            if isinstance(valor, str) and valor.startswith("="):
+                if "Eficiencia" in clave or "Deficiencia" in clave:
+                    celda.number_format = '#,##0.00"%"'
+                else:
+                    celda.number_format = '#,##0.00'
+            elif isinstance(valor, int):
+                celda.number_format = '#,##0'
+            elif isinstance(valor, (float, Decimal)):
                 celda.number_format = '#,##0.00'
             
             letra = get_column_letter(col_num)
@@ -129,7 +144,6 @@ def escribir_filas(hoja, filas: list[dict], columnas: list[str], fila_inicio: in
         if max_lineas_fila > max_lineas_global:
             max_lineas_global = max_lineas_fila
 
-    # Alto mínimo de 24 para que las filas de datos no se vean delgadas
     alto_uniforme = max(max_lineas_global * 15, 24)
 
     for i in range(fila_inicio, fila_inicio + len(filas)):
@@ -160,17 +174,35 @@ def escribir_totales(hoja, columnas: list[str], cantidad_filas: int, fila_inicio
     fila_rango_inicio = fila_inicio
     fila_rango_fin = fila_inicio + cantidad_filas - 1
 
+    letra_decoradas = get_column_letter(columnas.index("Gruesas Decoradas") + 2) if "Gruesas Decoradas" in columnas else ""
+    letra_perdidas = get_column_letter(columnas.index("Gruesas Perdidas") + 2) if "Gruesas Perdidas" in columnas else ""
+    letra_total_gruesas = get_column_letter(columnas.index("Total Gruesas") + 2) if "Total Gruesas" in columnas else ""
+
     for col_num, clave in enumerate(columnas, start=2):
         letra = get_column_letter(col_num)
         valor = ""
         formato = "General"
 
-        if "Eficiencia" in clave or "Deficiencia" in clave:
-            valor = f"=AVERAGE({letra}{fila_rango_inicio}:{letra}{fila_rango_fin})"
+        if clave == "Eficiencia":
+            if letra_total_gruesas and letra_decoradas:
+                # Referencia directa a las celdas de totales (ej: H7 e I7)
+                valor = f"=IF({letra_total_gruesas}{fila_total}=0, 0, ({letra_decoradas}{fila_total}/{letra_total_gruesas}{fila_total})*100)"
+            else:
+                valor = f"=AVERAGE({letra}{fila_rango_inicio}:{letra}{fila_rango_fin})"
             formato = '#,##0.00"%"'
+            
+        elif clave == "Deficiencia":
+            if letra_total_gruesas and letra_perdidas:
+                # Referencia directa a las celdas de totales
+                valor = f"=IF({letra_total_gruesas}{fila_total}=0, 0, ({letra_perdidas}{fila_total}/{letra_total_gruesas}{fila_total})*100)"
+            else:
+                valor = f"=AVERAGE({letra}{fila_rango_inicio}:{letra}{fila_rango_fin})"
+            formato = '#,##0.00"%"'
+            
         elif clave not in ["Fecha", "Turno", "Grupo", "Técnico", "Moldes", "Nombre", "Descripción", "Item"]:
             valor = f"=SUM({letra}{fila_rango_inicio}:{letra}{fila_rango_fin})"
             formato = "#,##0.00"
+            
         elif col_num == 2:
             valor = "TOTALES"
 
@@ -185,3 +217,4 @@ def escribir_totales(hoja, columnas: list[str], cantidad_filas: int, fila_inicio
     celda_num.fill = EstilosExcel.relleno_cabecera
     celda_num.border = EstilosExcel.borde_fino
     hoja.row_dimensions[fila_total].height = 25
+

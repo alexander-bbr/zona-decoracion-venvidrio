@@ -116,7 +116,16 @@ def obtener_rendimiento_moldes(
     return services.obtener_rendimiento_moldes(db, desde, hasta)
 
 
-# 9. VER META POR ID (para editar)
+# 9. TOTAL INGRESADO A DECORADORAS POR FECHA
+@router.get("/decoradoras")
+def obtener_decoradoras(
+    desde: date,
+    hasta: date,
+    db: Session = Depends(get_db),
+):
+    return services.obtener_decoradoras_por_fecha(db, desde, hasta)
+
+# 10. VER META POR ID (para editar)
 @router.get("/{id_meta}", response_model=schemas.MetaResponde)
 def obtener_meta(
     id_meta: int,
@@ -132,7 +141,7 @@ def obtener_meta(
     return meta
 
 
-# 10. EDITAR META
+# 11. EDITAR META
 @router.put("/{id_meta}")
 def editar_meta(
     id_meta: int,

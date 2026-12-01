@@ -107,7 +107,8 @@ JSON (Respuesta en caso de error):
 NOTA TÉCNICA: Las fechas de desde y hasta tienen que enviarse en formato año-mes-dia
 
 
---------------------------------
+
+---
 
 
 
@@ -135,31 +136,57 @@ JSON (Respuesta en caso de error):
 
 
 
-
-NOTA TÉCNICA: En los endpoints de Ruta 1,2,3 y 4, las fechas de desde y hasta, tienen que enviarse en formato año-mes-dia
-
-
-
---------------------------------
+---
 
 
 
-Ruta 6: Listar las metas
+Ruta 6: Ingresado a las máquinas Decoradoras por Fecha
+Endpoint: http://127.0.0.1:8000/api/rendimiento/decoradoras
+Método: GET
+
+Parámetros de consulta: desde, hasta
+Ejemplo: http://127.0.0.1:8000/api/rendimiento/decoradoras?desde=2026-09-01&hasta=2026-09-30
+
+Estructura de los datos que recibirá:
+{
+    "registrosDecorаdoras": [
+        {"fecha": "2026-09-01", "totalEnvases": 60000, "totalGruesas": "416.67"},
+        {"fecha": "2026-09-02", "totalEnvases": 105600, "totalGruesas": "733.33"}
+    ],
+    "totalEnvases": 165600,
+    "totalGruesas": "1150.00"
+}
+
+JSON (Respuesta en caso de error):
+{
+    "detail": "No se encontraron registros en el rango de fechas indicado."
+}
+
+NOTA TÉCNICA: Los datos se obtienen de gestion_productiva_cabecera agrupados
+por fecha. Las fechas de desde y hasta deben enviarse en formato año-mes-dia.
+
+
+
+---
+
+
+
+Ruta 7: Listar las metas
 Endpoint: http://127.0.0.1:8000/api/rendimiento/metas
 Método: GET
 
 Estructura de los datos que recibirá:
 [
-    {"idMeta": 1, "anio": 2026, "mes": "enero", "deficiencia": "85", "estado": false},
-    {"idMeta": 2, "anio": 2026, "mes": "febrero", "deficiencia": "92", "estado": false},
-    {"idMeta": 3, "anio": 2026, "mes": "marzo", "deficiencia": "93", "estado": false},
-    {"idMeta": 4, "anio": 2026, "mes": "abril", "deficiencia": "87", "estado": false},
-    {"idMeta": 5, "anio": 2026, "mes": "mayo", "deficiencia": "75", "estado": false},
-    {"idMeta": 6, "anio": 2026, "mes": "junio", "deficiencia": "85", "estado": false},
-    {"idMeta": 7, "anio": 2026, "mes": "julio", "deficiencia": "89", "estado": false},
-    {"idMeta": 8, "anio": 2026, "mes": "agosto", "deficiencia": "93", "estado": false},
-    {"idMeta": 9, "anio": 2026, "mes": "septiembre", "deficiencia": "91", "estado": false},
-    {"idMeta": 10, "anio": 2026, "mes": "octubre", "deficiencia": "98", "estado": true}
+    {"idMeta": 1, "anio": 2026, "mes": "enero", "eficiencia": "85", "estado": false},
+    {"idMeta": 2, "anio": 2026, "mes": "febrero", "eficiencia": "92", "estado": false},
+    {"idMeta": 3, "anio": 2026, "mes": "marzo", "eficiencia": "93", "estado": false},
+    {"idMeta": 4, "anio": 2026, "mes": "abril", "eficiencia": "87", "estado": false},
+    {"idMeta": 5, "anio": 2026, "mes": "mayo", "eficiencia": "75", "estado": false},
+    {"idMeta": 6, "anio": 2026, "mes": "junio", "eficiencia": "85", "estado": false},
+    {"idMeta": 7, "anio": 2026, "mes": "julio", "eficiencia": "89", "estado": false},
+    {"idMeta": 8, "anio": 2026, "mes": "agosto", "eficiencia": "93", "estado": false},
+    {"idMeta": 9, "anio": 2026, "mes": "septiembre", "eficiencia": "91", "estado": false},
+    {"idMeta": 10, "anio": 2026, "mes": "octubre", "eficiencia": "98", "estado": true}
 ]
 
 JSON (Respuesta en caso de error):
@@ -171,11 +198,11 @@ NOTA TÉCNICA: El backend debe ordenar los registros por anio y luego por mes an
 
 
 
---------------------------------
+---
 
 
 
-Ruta 7: Agregar meta
+Ruta 8: Agregar meta
 Endpoint: http://127.0.0.1:8000/api/rendimiento/metas
 Método: POST
 
@@ -183,7 +210,7 @@ JSON (Envía el Frontend):
 {
     "anio": 2026,
     "mes": "octubre",
-    "deficiencia": "89",
+    "eficiencia": "89",
     "estado" : true         # Boolean 
 }
 
@@ -207,11 +234,11 @@ JSON (Respuesta en caso de conflicto):
 
 
 
---------------------------------
+---
 
 
 
-Ruta 8: Ver Meta por ID (Para Editar)
+Ruta 9: Ver Meta por ID (Para Editar)
 Endpoint: http://127.0.0.1:8000/api/rendimiento/{id_meta}
 Método: GET
 
@@ -220,7 +247,7 @@ Estructura de los datos que recibirá:
     "idMeta": 1,
     "anio": 2026,
     "mes": "enero",
-    "deficiencia": 85,
+    "eficiencia": 85,
     "estado": true, # Boolean
 }
 
@@ -231,11 +258,11 @@ JSON (Respuesta en caso de error):
 
 
 
---------------------------------
+---
 
 
 
-Ruta 9: Editar Meta
+Ruta 10: Editar Meta
 Endpoint: http://127.0.0.1:8000/api/rendimiento/{id_meta}
 Método: PUT
 
@@ -243,7 +270,7 @@ JSON (Envía el Frontend):
 {
     "anio": 2026,
     "mes": "enero",
-    "deficiencia": 93
+    "eficiencia": 93
     "estado": true # boolean
 }
 
@@ -265,10 +292,11 @@ JSON (Respuesta en caso de conflicto):
 
 
 
-----------------------------------------------
+---
 
 
-Ruta 10: Rendimiento por Molde
+
+Ruta 11: Rendimiento por Molde
 Endpoint: http://127.0.0.1:8000/api/rendimiento/moldes
 Método: GET
 

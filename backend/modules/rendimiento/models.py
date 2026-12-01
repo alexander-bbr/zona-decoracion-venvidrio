@@ -10,5 +10,5 @@ class MetaRendimiento(Base):
     id_meta = Column(Integer, primary_key=True, autoincrement=True)
     anio = Column(Integer, nullable=False)
     mes = Column(String(20), nullable=False)
-    deficiencia = Column(Numeric(5, 2), nullable=False)
+    eficiencia = Column(Numeric(5, 2), nullable=False)
     estado = Column(Boolean, nullable=False, default=False)

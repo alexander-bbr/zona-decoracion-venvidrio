@@ -1,9 +1,3 @@
-.container {
-  padding: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
 /* Sub navegación (cuando estás en un submódulo) */
 .subNav {
   display: flex;
@@ -40,9 +34,9 @@
 }
 
 .gestionInsumos {
-  padding: 20px;
-  width: 90%;
   margin: 0 auto;
+  width: 100%;
+  padding: 20px;
   background-color: #fff;
   border-radius: 16px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);

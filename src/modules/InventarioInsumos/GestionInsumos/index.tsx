@@ -130,7 +130,7 @@ export const GestionInsumos = () => {
   const isRoot = location.pathname === "/inventario-insumos/gestion-insumos";
 
   return (
-    <section className={styles.container}>
+    <div>
       {isRoot ? (
         <section className={`${styles.gestionInsumos} content`}>
           <section className={styles.controlPanel}>
@@ -199,6 +199,6 @@ export const GestionInsumos = () => {
       ) : (
         <Outlet />
       )}
-    </section>
+    </div>
   );
 };

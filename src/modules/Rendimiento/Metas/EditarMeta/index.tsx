@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { HeaderForm } from "../../../../components/HeaderForm";
 import styles from "./editar-meta.module.css";
 
@@ -46,7 +46,6 @@ export const EditarMeta = () => {
 };
 
 const CargarMeta = ({ idMeta }: { idMeta: string }) => {
-  const navigate = useNavigate();
   const [formData, setFormData] = useState<FormData>({
     anio: 0,
     mes: "enero",
@@ -160,7 +159,7 @@ const CargarMeta = ({ idMeta }: { idMeta: string }) => {
         );
       }
 
-      navigate("/rendimiento/metas");
+      window.location.assign("/rendimiento/metas");
     } catch (submitError) {
       setError(
         submitError instanceof Error

@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
 import { HeaderForm } from "../../../../components/HeaderForm";
 import styles from "./registrar-meta.module.css";
 
@@ -28,7 +27,6 @@ const MESES = [
 ];
 
 export const RegistrarMeta = () => {
-  const navigate = useNavigate();
   const currentYear = new Date().getFullYear();
   const [formData, setFormData] = useState<FormData>({
     anio: currentYear,
@@ -107,7 +105,7 @@ export const RegistrarMeta = () => {
         );
       }
 
-      navigate("/rendimiento/metas");
+      window.location.assign("/rendimiento/metas");
     } catch (submitError) {
       setError(
         submitError instanceof Error

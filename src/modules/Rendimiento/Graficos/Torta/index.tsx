@@ -12,13 +12,8 @@ import type {
   Totales,
   MetaActiva,
 } from "../../../../types";
+import { COLORS } from "../../../../../constants";
 import styles from "./torta.module.css";
-
-//* Mismos colores que Barras y Lineal para envases
-const COLORS = {
-  envasesDecorados: "#3562d3",
-  envasesPerdidos: "#e11d48",
-};
 
 type TortaProps = {
   data: DashboardDataItem[];

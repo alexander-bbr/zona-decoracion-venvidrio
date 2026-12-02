@@ -15,6 +15,7 @@ import type {
   Totales,
   MetaActiva,
 } from "../../../../types";
+import { MetaReferenceLabel } from "../MetaReferenceLabel";
 import styles from "./barras.module.css";
 
 const COLORS = {
@@ -182,15 +183,20 @@ export const Barras = ({ data, visibleMetrics, metaActiva }: BarrasProps) => {
               strokeDasharray="6 4"
               strokeWidth={2}
               ifOverflow="extendDomain"
-              label={{
-                value: `Meta de Eficiencia (${capitalizar(
-                  metaActiva.mes,
-                )}): ${formatearPorcentaje(metaActiva.valor)}%`,
-                position: "insideTopRight",
-                fill: COLORS.metaEficiencia,
-                fontSize: 12,
-                fontWeight: 600,
-              }}
+              label={({
+                viewBox,
+              }: {
+                viewBox?: { x?: number; y?: number; width?: number };
+              }) => (
+                <MetaReferenceLabel
+                  viewBox={viewBox}
+                  value={`Meta de Eficiencia (${capitalizar(
+                    metaActiva.mes,
+                  )}): ${formatearPorcentaje(metaActiva.valor)}%`}
+                  position="insideTopRight"
+                  fill={COLORS.metaEficiencia}
+                />
+              )}
             />
           )}
           {mostrarMetaDeficiencia && metaActiva !== null && (
@@ -201,15 +207,20 @@ export const Barras = ({ data, visibleMetrics, metaActiva }: BarrasProps) => {
               strokeDasharray="6 4"
               strokeWidth={2}
               ifOverflow="extendDomain"
-              label={{
-                value: `Meta de Deficiencia (${capitalizar(
-                  metaActiva.mes,
-                )}): ${formatearPorcentaje(100 - metaActiva.valor)}%`,
-                position: "insideBottomRight",
-                fill: COLORS.metaDeficiencia,
-                fontSize: 12,
-                fontWeight: 600,
-              }}
+              label={({
+                viewBox,
+              }: {
+                viewBox?: { x?: number; y?: number; width?: number };
+              }) => (
+                <MetaReferenceLabel
+                  viewBox={viewBox}
+                  value={`Meta de Deficiencia (${capitalizar(
+                    metaActiva.mes,
+                  )}): ${formatearPorcentaje(100 - metaActiva.valor)}%`}
+                  position="insideBottomRight"
+                  fill={COLORS.metaDeficiencia}
+                />
+              )}
             />
           )}
         </BarChart>

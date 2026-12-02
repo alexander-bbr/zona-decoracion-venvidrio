@@ -34,7 +34,8 @@ const visibleMetricLabels: Record<keyof VisibleMetrics, string> = {
   pantallasConsumidas: "Pantallas Consumidas",
   eficiencia: "Eficiencia Productiva (%)",
   deficiencia: "Deficiencia Productiva (%)",
-  meta: "Meta (%)",
+  metaEficiencia: "Meta de Eficiencia (%)",
+  metaDeficiencia: "Meta de Deficiencia (%)",
 };
 
 //* Métricas que NO aplican al gráfico de Torta
@@ -45,7 +46,8 @@ const TORTA_HIDDEN_METRICS: (keyof VisibleMetrics)[] = [
   "pantallasConsumidas",
   "eficiencia",
   "deficiencia",
-  "meta",
+  "metaEficiencia",
+  "metaDeficiencia",
 ];
 
 //* Formatea un porcentaje: 85.0 -> "85", 85.5 -> "85.5", "85.50" -> "85.5"
@@ -104,7 +106,8 @@ export const Rendimiento = () => {
     pantallasConsumidas: true,
     eficiencia: true,
     deficiencia: true,
-    meta: true,
+    metaEficiencia: true,
+    metaDeficiencia: true,
   });
 
   const [apiData, setApiData] = useState<DashboardDataItem[]>([]);
@@ -428,8 +431,11 @@ export const Rendimiento = () => {
               {/* Variables a observar */}
               <div className={styles.checkboxList}>
                 {metricasVisibles.map((metric) => {
-                  //* Deshabilitamos el checkbox de la meta si no hay meta activa
-                  const disabled = metric === "meta" && metaActiva === null;
+                  //* Deshabilitamos los checkboxes de metas si no hay meta activa
+                  const disabled =
+                    (metric === "metaEficiencia" ||
+                      metric === "metaDeficiencia") &&
+                    metaActiva === null;
                   return (
                     <label
                       className={styles.checkboxItem}

@@ -26,7 +26,8 @@ const COLORS = {
   pantallasConsumidas: "#f59e0b",
   eficiencia: "#7c3aed",
   deficiencia: "#d946ef",
-  meta: "#009650",
+  metaEficiencia: "#009650",
+  metaDeficiencia: "#413534",
 };
 
 //* Formatea un porcentaje: 85.0 -> "85", 85.5 -> "85.5", "85.50" -> "85.5"
@@ -53,7 +54,10 @@ type BarrasProps = {
 };
 
 export const Barras = ({ data, visibleMetrics, metaActiva }: BarrasProps) => {
-  const mostrarMeta = visibleMetrics.meta && metaActiva !== null;
+  const mostrarMetaEficiencia =
+    visibleMetrics.metaEficiencia && metaActiva !== null;
+  const mostrarMetaDeficiencia =
+    visibleMetrics.metaDeficiencia && metaActiva !== null;
 
   return (
     <div className={styles.chartWrapper}>
@@ -163,12 +167,18 @@ export const Barras = ({ data, visibleMetrics, metaActiva }: BarrasProps) => {
             />
           )}
 
-          {/* Línea de referencia: Meta activa (la colocamos al final para que se dibuje ENCIMA de las demás series) */}
-          {mostrarMeta && metaActiva !== null && (
+          {/*
+              Líneas de Referencia:
+            
+            - Se trabaja con la Meta Activa (El valor es de Eficiencia Productiva, y el de Deficiencia Productiva lo calculamos automáticamente).
+          
+            - Las colocamos al final para que se dibuje ENCIMA de las demás series
+          */}
+          {mostrarMetaEficiencia && metaActiva !== null && (
             <ReferenceLine
               yAxisId="right"
               y={metaActiva.valor}
-              stroke={COLORS.meta}
+              stroke={COLORS.metaEficiencia}
               strokeDasharray="6 4"
               strokeWidth={2}
               ifOverflow="extendDomain"
@@ -177,7 +187,26 @@ export const Barras = ({ data, visibleMetrics, metaActiva }: BarrasProps) => {
                   metaActiva.mes,
                 )}): ${formatearPorcentaje(metaActiva.valor)}%`,
                 position: "insideTopRight",
-                fill: COLORS.meta,
+                fill: COLORS.metaEficiencia,
+                fontSize: 12,
+                fontWeight: 600,
+              }}
+            />
+          )}
+          {mostrarMetaDeficiencia && metaActiva !== null && (
+            <ReferenceLine
+              yAxisId="right"
+              y={100 - metaActiva.valor}
+              stroke={COLORS.metaDeficiencia}
+              strokeDasharray="6 4"
+              strokeWidth={2}
+              ifOverflow="extendDomain"
+              label={{
+                value: `Meta de Deficiencia (${capitalizar(
+                  metaActiva.mes,
+                )}): ${formatearPorcentaje(100 - metaActiva.valor)}%`,
+                position: "insideBottomRight",
+                fill: COLORS.metaDeficiencia,
                 fontSize: 12,
                 fontWeight: 600,
               }}

@@ -19,7 +19,8 @@ export type VisibleMetrics = {
   pantallasConsumidas: boolean;
   eficiencia: boolean;
   deficiencia: boolean;
-  meta: boolean;
+  metaEficiencia: boolean;
+  metaDeficiencia: boolean;
 };
 
 export type ChartType = "lineal" | "barras" | "torta";

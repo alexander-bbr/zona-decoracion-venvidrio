@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 30-11-2026 a las 06:26:33
--- Versión del servidor: 10.4.32-MariaDB
--- Versión de PHP: 8.2.12
+-- Tiempo de generación: 03-12-2026 a las 00:19:06
+-- Versión del servidor: 10.11.16-MariaDB
+-- Versión de PHP: 8.5.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -153,9 +153,9 @@ INSERT INTO `gestion_productiva_entrada` (`id_entrada`, `id_cabecera`, `maquina`
 (412, 29, 1, 150000, '22:57', 'V-0004514'),
 (419, 30, 1, 100000, '22:59', 'V-0003575'),
 (429, 31, 1, 10000, '00:00', 'V-0003575'),
-(437, 33, 3, 25000, '06:00', 'V-0004051'),
-(438, 33, 4, 23000, '06:00', 'V-0004051'),
-(440, 32, 1, 200000, '09:49', 'V-0003575');
+(440, 32, 1, 200000, '09:49', 'V-0003575'),
+(443, 33, 3, 25000, '06:00', 'V-0004051'),
+(444, 33, 4, 23000, '06:00', 'V-0004051');
 
 -- --------------------------------------------------------
 
@@ -280,8 +280,8 @@ INSERT INTO `gestion_productiva_salida` (`id_eficiencia`, `id_cabecera`, `total_
 (754, 29, 50, 13, 104, 49192, 341.61, 37, 296, 140008, 972.28, 'V-0004514'),
 (761, 30, 7, 5, 40, 17600, 122.22, 2, 16, 7040, 48.89, 'V-0003575'),
 (770, 31, 8, 6, 53328, 21120, 146.67, 2, 17776, 7040, 48.89, 'V-0003575'),
-(775, 33, 9, 1, 10, 5750, 39.93, 8, 80, 46000, 319.44, 'V-0004051'),
-(777, 32, 60, 10, 88880, 35200, 244.44, 50, 444400, 176000, 1222.22, 'V-0003575');
+(777, 32, 60, 10, 88880, 35200, 244.44, 50, 444400, 176000, 1222.22, 'V-0003575'),
+(779, 33, 9, 1, 10, 5750, 39.93, 8, 80, 46000, 319.44, 'V-0004051');
 
 -- --------------------------------------------------------
 
@@ -524,11 +524,13 @@ INSERT INTO `metas_rendimiento` (`id_meta`, `anio`, `mes`, `eficiencia`, `estado
 (3, 2026, 'marzo', 93.00, 0),
 (4, 2026, 'abril', 87.00, 0),
 (5, 2026, 'mayo', 75.00, 0),
-(6, 2026, 'junio', 5.00, 0),
-(7, 2026, 'julio', 9.00, 0),
-(8, 2026, 'agosto', 3.00, 0),
-(9, 2026, 'diciembre', 7.00, 0),
-(10, 2026, 'octubre', 67.00, 1);
+(6, 2026, 'junio', 85.00, 0),
+(7, 2026, 'julio', 80.00, 0),
+(8, 2026, 'agosto', 78.00, 0),
+(9, 2026, 'septiembre', 95.00, 0),
+(10, 2026, 'octubre', 76.00, 0),
+(11, 2026, 'noviembre', 89.00, 0),
+(12, 2026, 'diciembre', 95.00, 1);
 
 -- --------------------------------------------------------
 
@@ -551,7 +553,7 @@ CREATE TABLE `moldes` (
 --
 
 INSERT INTO `moldes` (`item`, `nombre`, `descripcion`, `numero_camadas`, `numero_envases`, `numero_gruesas`, `estado`) VALUES
-('V-000001', 'Polar', 'molde de prueba', 20, 20, 0.14, 0),
+('V-0000001', 'Polar', 'Molde de Prueba', 20, 20, 0.14, 0),
 ('V-0003567', 'GX01067', 'Molde de Prueba', 7, 1024, 7.11, 1),
 ('V-0003575', 'GX01335', 'CERVEZA 330,0 RET.', 8888, 3520, 24.44, 1),
 ('V-0003805', 'GX01944', 'POLAR LIGHT', 10, 5750, 39.93, 1),
@@ -612,78 +614,6 @@ CREATE TABLE `permisos_usuarios` (
 --
 
 INSERT INTO `permisos_usuarios` (`id_permisou`, `id_usuario`, `id_permisom`) VALUES
-(600, 14, 2),
-(601, 14, 1),
-(602, 14, 3),
-(603, 14, 7),
-(604, 14, 13),
-(605, 14, 4),
-(606, 14, 5),
-(607, 14, 6),
-(608, 14, 8),
-(609, 14, 9),
-(610, 14, 10),
-(611, 14, 11),
-(612, 14, 12),
-(613, 14, 18),
-(614, 14, 17),
-(615, 14, 16),
-(616, 14, 15),
-(617, 14, 14),
-(636, 16, 1),
-(637, 16, 2),
-(638, 16, 3),
-(639, 16, 7),
-(640, 16, 13),
-(641, 16, 4),
-(642, 16, 5),
-(643, 16, 6),
-(644, 16, 8),
-(645, 16, 9),
-(646, 16, 10),
-(647, 16, 11),
-(648, 16, 12),
-(649, 16, 18),
-(650, 16, 17),
-(651, 16, 16),
-(652, 16, 15),
-(653, 16, 14),
-(672, 15, 2),
-(673, 15, 1),
-(674, 15, 3),
-(675, 15, 7),
-(676, 15, 13),
-(677, 15, 4),
-(678, 15, 5),
-(679, 15, 6),
-(680, 15, 8),
-(681, 15, 9),
-(682, 15, 10),
-(683, 15, 11),
-(684, 15, 12),
-(685, 15, 18),
-(686, 15, 17),
-(687, 15, 15),
-(688, 15, 16),
-(689, 15, 14),
-(708, 13, 1),
-(709, 13, 2),
-(710, 13, 3),
-(711, 13, 4),
-(712, 13, 5),
-(713, 13, 6),
-(714, 13, 7),
-(715, 13, 8),
-(716, 13, 9),
-(717, 13, 10),
-(718, 13, 11),
-(719, 13, 12),
-(720, 13, 13),
-(721, 13, 14),
-(722, 13, 15),
-(723, 13, 16),
-(724, 13, 17),
-(725, 13, 18),
 (762, 17, 1),
 (763, 17, 2),
 (764, 17, 3),
@@ -719,7 +649,79 @@ INSERT INTO `permisos_usuarios` (`id_permisou`, `id_usuario`, `id_permisom`) VAL
 (794, 18, 9),
 (795, 18, 10),
 (796, 18, 11),
-(797, 18, 12);
+(797, 18, 12),
+(834, 15, 2),
+(835, 15, 1),
+(836, 15, 3),
+(837, 15, 7),
+(838, 15, 13),
+(839, 15, 4),
+(840, 15, 5),
+(841, 15, 6),
+(842, 15, 8),
+(843, 15, 9),
+(844, 15, 10),
+(845, 15, 11),
+(846, 15, 12),
+(847, 15, 18),
+(848, 15, 17),
+(849, 15, 15),
+(850, 15, 16),
+(851, 15, 14),
+(852, 16, 1),
+(853, 16, 2),
+(854, 16, 3),
+(855, 16, 7),
+(856, 16, 13),
+(857, 16, 4),
+(858, 16, 5),
+(859, 16, 6),
+(860, 16, 8),
+(861, 16, 9),
+(862, 16, 10),
+(863, 16, 11),
+(864, 16, 12),
+(865, 16, 18),
+(866, 16, 17),
+(867, 16, 16),
+(868, 16, 15),
+(869, 16, 14),
+(906, 13, 1),
+(907, 13, 2),
+(908, 13, 3),
+(909, 13, 4),
+(910, 13, 5),
+(911, 13, 6),
+(912, 13, 7),
+(913, 13, 8),
+(914, 13, 9),
+(915, 13, 10),
+(916, 13, 11),
+(917, 13, 12),
+(918, 13, 13),
+(919, 13, 14),
+(920, 13, 15),
+(921, 13, 16),
+(922, 13, 17),
+(923, 13, 18),
+(942, 14, 2),
+(943, 14, 1),
+(944, 14, 3),
+(945, 14, 7),
+(946, 14, 13),
+(947, 14, 4),
+(948, 14, 5),
+(949, 14, 6),
+(950, 14, 8),
+(951, 14, 9),
+(952, 14, 10),
+(953, 14, 11),
+(954, 14, 12),
+(955, 14, 18),
+(956, 14, 17),
+(957, 14, 16),
+(958, 14, 15),
+(959, 14, 14);
 
 -- --------------------------------------------------------
 
@@ -787,10 +789,10 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id_usuario`, `cedula`, `carnet_usuario`, `contrasena`, `nombres`, `apellidos`, `telefono`, `correo`, `cargo`, `activo_usuario`, `creado_en`, `notificaciones`) VALUES
-(13, '30670857', '111', '$argon2id$v=19$m=65536,t=3,p=4$Q3u6fMBXG8gEHQIhfGUojg$Drm1LW+20g2J02h0dyKaQEoNoYJ8+oNb1zDS19NnQuI', 'Daniel', 'Perez', '04167383181', 'd30670857@gmail.com', 'administrador', 1, '2026-10-11 19:30:27', 1),
-(14, '30717851', '000', '$argon2id$v=19$m=65536,t=3,p=4$x/QQCA/JxHuixjEeobBEmQ$0CZI5aV04wf+KST8GKZ5wlQAzHuGFVHaceyRh8Wo7z0', 'Miguel Alexander', 'Bethancourt Briceño', '0412-1986816', 'mbethancourt2005@gmail.com', 'administrador', 1, '2026-10-19 01:02:21', 1),
-(15, '30670913', '222', '$argon2id$v=19$m=65536,t=3,p=4$NeLkqwwBYzKncudy7Vju+Q$e+oWBNu1NtFuypnR+XT4/FFJ12GhhxDsfwlA0pBxykA', 'Fabio David', 'Romero Vera', '0416-3660482', 'fabioromero7809@gmail.com', 'administrador', 1, '2026-10-19 01:04:28', 1),
-(16, '30535948', '333', '$argon2id$v=19$m=65536,t=3,p=4$m5xx0hIvYu5dueetuyocOg$7snVCHPBYCz4IzVrGEsKDS4OCPc3IL/NIZ9igWBZwYU', 'Jose Andrés', 'Faria Peñaloza', '412-8908379', 'josefaria1409@gmail.com', 'administrador', 1, '2026-10-19 01:06:31', 1),
+(13, '30670857', '111', '$argon2id$v=19$m=65536,t=3,p=4$Q3u6fMBXG8gEHQIhfGUojg$Drm1LW+20g2J02h0dyKaQEoNoYJ8+oNb1zDS19NnQuI', 'Daniel Alexander', 'Pérez Moreno', '04167383181', 'd30670857@gmail.com', 'administrador', 1, '2026-10-11 19:30:27', 0),
+(14, '30717851', '000', '$argon2id$v=19$m=65536,t=3,p=4$x/QQCA/JxHuixjEeobBEmQ$0CZI5aV04wf+KST8GKZ5wlQAzHuGFVHaceyRh8Wo7z0', 'Miguel Alexander', 'Bethancourt Briceño', '0412-1986816', 'mbethancourt2005@gmail.com', 'administrador', 1, '2026-10-19 01:02:21', 0),
+(15, '30670913', '222', '$argon2id$v=19$m=65536,t=3,p=4$NeLkqwwBYzKncudy7Vju+Q$e+oWBNu1NtFuypnR+XT4/FFJ12GhhxDsfwlA0pBxykA', 'Fabio David', 'Romero Vera', '0416-3660482', 'fabioromero7809@gmail.com', 'administrador', 1, '2026-10-19 01:04:28', 0),
+(16, '30535948', '333', '$argon2id$v=19$m=65536,t=3,p=4$m5xx0hIvYu5dueetuyocOg$7snVCHPBYCz4IzVrGEsKDS4OCPc3IL/NIZ9igWBZwYU', 'Jose Andrés', 'Faria Peñaloza', '412-8908379', 'josefaria1409@gmail.com', 'administrador', 1, '2026-10-19 01:06:31', 0),
 (17, '25302951', '555', '$argon2id$v=19$m=65536,t=3,p=4$qS4pQOJcSQ5BlkAI+ZPsEQ$TWOC0mZbbNmKCKDEjWwGmWXLYPwWwFMyRvJPEeJ2s2g', 'Simón', 'Garzo', '0414-7543342', 'simon@gmail.com', 'administrador', 1, '2026-10-23 22:55:16', 0),
 (18, '14718921', '112464', '$argon2id$v=19$m=65536,t=3,p=4$1pGZPv06bX5KQweYLPrRVg$fqnKoCr0PMslLmFPkyU3S4qYKQr/so9OV0+FH/H6ehY', 'Oswald', 'Rodríguez', '04122465082', 'oswald.rodriguez@venvidrio.com.ve', 'administrador', 1, '2026-11-04 17:58:39', 0);
 
@@ -935,7 +937,7 @@ ALTER TABLE `gestion_productiva_cabecera`
 -- AUTO_INCREMENT de la tabla `gestion_productiva_entrada`
 --
 ALTER TABLE `gestion_productiva_entrada`
-  MODIFY `id_entrada` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=441;
+  MODIFY `id_entrada` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=445;
 
 --
 -- AUTO_INCREMENT de la tabla `gestion_productiva_resultado`
@@ -947,7 +949,7 @@ ALTER TABLE `gestion_productiva_resultado`
 -- AUTO_INCREMENT de la tabla `gestion_productiva_salida`
 --
 ALTER TABLE `gestion_productiva_salida`
-  MODIFY `id_eficiencia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=778;
+  MODIFY `id_eficiencia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=780;
 
 --
 -- AUTO_INCREMENT de la tabla `inventario_insumos`
@@ -995,7 +997,7 @@ ALTER TABLE `justificantes`
 -- AUTO_INCREMENT de la tabla `metas_rendimiento`
 --
 ALTER TABLE `metas_rendimiento`
-  MODIFY `id_meta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id_meta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT de la tabla `permisos_modulos`
@@ -1007,7 +1009,7 @@ ALTER TABLE `permisos_modulos`
 -- AUTO_INCREMENT de la tabla `permisos_usuarios`
 --
 ALTER TABLE `permisos_usuarios`
-  MODIFY `id_permisou` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=798;
+  MODIFY `id_permisou` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=960;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`

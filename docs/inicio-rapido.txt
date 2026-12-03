@@ -12,6 +12,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned ;
 
 2. INSTALACION DE LIBRERIAS DEL BACKEND (PYTHON)
 pip install -r requirements.txt
+o
+python -m pip install -r requirements.txt
 
 para actualizar el archivo requirements.txt:
 pip freeze > requirements.txt

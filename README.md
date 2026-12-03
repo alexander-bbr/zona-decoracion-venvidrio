@@ -165,6 +165,12 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 pip install -r requirements.txt
 ```
 
+o
+
+```bash
+python -m pip install -r requirements.txt
+```
+
 ### 3. Instalar dependencias del frontend
 
 ```bash

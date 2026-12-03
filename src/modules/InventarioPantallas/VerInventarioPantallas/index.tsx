@@ -36,8 +36,7 @@ export const VerInventarioPantallas = () => {
         }
         const data = (await response.json()) as PantallaRespuesta[];
         const normalizados = data.map((pantalla) => {
-          const cantidadActual =
-            pantalla.cantidadActual ?? pantalla.cantidad;
+          const cantidadActual = pantalla.cantidadActual ?? pantalla.cantidad;
           if (cantidadActual === undefined) {
             throw new Error(
               "La respuesta del inventario no incluye la cantidad actual.",

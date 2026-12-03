@@ -234,7 +234,7 @@ export const HistorialMovimientoInsumos = () => {
                       </td>
                       <td>{mov.tipoInsumo}</td>
                       <td>{mov.articulo}</td>
-                      <td>{mov.esPintura ? mov.lote ?? "N/A" : "N/A"}</td>
+                      <td>{mov.esPintura ? (mov.lote ?? "N/A") : "N/A"}</td>
                       <td>{mov.fecha}</td>
                       <td>{mov.encargado}</td>
                       <td>{mov.turno}</td>

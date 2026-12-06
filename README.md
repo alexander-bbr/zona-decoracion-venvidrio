@@ -65,7 +65,7 @@ Este proyecto tiene como propósito digitalizar y fortalecer la gestión interna
 Envío de notificaciones mediante correo electrónico bajo las siguientes circunstancias:
 
 - Cuando un insumo tiene una cantidad actual igual o menor que su cantidad mínima establecida.
-- Cuando una pantallaa tiene una cantidad actual igual o menor que su cantidad mínima establecida (siempre que el campo de notificaciones esté activo).
+- Cuando una pantalla tiene una cantidad actual igual o menor que su cantidad mínima establecida (siempre que el campo de notificaciones esté activo).
 - Cuando un registro de Gestión Productiva de la Zona de Decoración está por debajo de la meta activa establecida.
 
 ### 10. Exportación de reportes
@@ -96,38 +96,6 @@ Envío de notificaciones mediante correo electrónico bajo las siguientes circun
 - MySQL
 - Script SQL de estructura y carga inicial disponible en la carpeta `db/`
 
-## Estructura general del proyecto
-
-```text
-zona-decoracion-venvidrio/
-├── backend/
-│   ├── database/
-│   ├── modules/
-│   ├── utils/
-│   └── main.py
-├── db/
-│   └── venvidrio_zona_decoracion.sql
-├── docs/
-│   ├── endpoints/
-│   └── GUIA.txt
-├── public/
-├── src/
-│   ├── components/
-│   ├── config/
-│   ├── contexts/
-│   ├── hooks/
-│   ├── layout/
-│   ├── modules/
-│   └── types/
-├── README.md
-├── package.json
-├── requirements.txt
-├── vite.config.ts
-├── tsconfig.json
-├── index.html
-└── eslint.config.js
-```
-
 ## Requisitos previos
 
 Antes de ejecutar el proyecto, asegúrate de tener instalado:
@@ -146,8 +114,6 @@ git clone https://github.com/alexander-bbr/zona-decoracion-venvidrio.git
 cd zona-decoracion-venvidrio
 ```
 
-O si lo tienes, también puedes utilizar el código fuente directamente.
-
 ### 2. Instalar dependencias del backend
 
 Por Terminal, introduce los siguientes comandos.
@@ -165,7 +131,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 pip install -r requirements.txt
 ```
 
-o
+O en caso de error, ejecuta:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -191,11 +157,13 @@ Asegúrate de que la configuración de conexión a la base de datos en el backen
 
 ### Backend
 
+Ejecuta en una terminal:
+
 ```bash
 uvicorn backend.main:app --reload
 ```
 
-o
+O en caso de error, ejecuta:
 
 ```bash
 python -m uvicorn backend.main:app --reload
@@ -207,6 +175,20 @@ La API estará disponible en:
 - Documentación Swagger: [http://localhost:8000/docs](http://localhost:8000/docs)
 
 ### Frontend
+
+Ejecuta en una terminal distinta:
+
+```bash
+npm run dev
+```
+
+O en caso de error por compatibilidad, ejecuta una vez:
+
+```bash
+npm install vite@5 @vitejs/plugin-react@4 --save-dev
+```
+
+Y luego:
 
 ```bash
 npm run dev
